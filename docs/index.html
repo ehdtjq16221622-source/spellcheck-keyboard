@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="application-name" content="킹보드: 맞춤법·말투 AI 키보드">
+  <meta name="apple-mobile-web-app-title" content="킹보드">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" sizes="180x180" href="./kingboard-icon.png">
+  <link rel="apple-touch-icon" href="./kingboard-icon.png">
+  <title>킹보드: 맞춤법·말투 AI 키보드</title>
+  <style>
+    :root {
+      --black: #000000;
+      --near-black: #1d1d1f;
+      --light-gray: #f5f5f7;
+      --white: #ffffff;
+      --apple-blue: #0071e3;
+      --link-blue: #0066cc;
+      --link-blue-dark: #2997ff;
+      --body-light: rgba(0, 0, 0, 0.78);
+      --body-dark: rgba(255, 255, 255, 0.82);
+      --muted-light: rgba(0, 0, 0, 0.56);
+      --muted-dark: rgba(255, 255, 255, 0.62);
+      --surface-dark: #272729;
+      --surface-dark-2: #2a2a2d;
+      --hairline-light: rgba(0, 0, 0, 0.08);
+      --shadow-card: rgba(0, 0, 0, 0.2) 3px 5px 30px 0;
+      --nav-bg: rgba(0, 0, 0, 0.8);
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-text);
+      font-size: 17px;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      color: var(--near-black);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    p,
+    li,
+    span,
+    a,
+    input,
+    textarea,
+    button {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      line-break: strict;
+      text-wrap: pretty;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 48px;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      border-radius: 5px;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 0 12px;
+      border-radius: 980px;
+      background: var(--apple-blue);
+      color: var(--white);
+      font-size: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .hero {
+      background: var(--light-gray);
+      padding: 112px 28px 92px;
+      text-align: center;
+    }
+
+    .hero-inner,
+    .section-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: var(--apple-blue);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: var(--near-black);
+      margin-bottom: 20px;
+      text-wrap: balance;
+    }
+
+    .hero-copy {
+      max-width: 860px;
+      margin: 0 auto 18px;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.58;
+      letter-spacing: -0.015em;
+      color: var(--near-black);
+    }
+
+    .hero-subcopy {
+      max-width: 860px;
+      margin: 0 auto 38px;
+      font-size: 18px;
+      line-height: 1.78;
+      color: var(--body-light);
+    }
+
+    .hero-highlight {
+      display: inline-block;
+      margin-bottom: 34px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.7;
+      letter-spacing: -0.015em;
+      color: var(--near-black);
+    }
+
+    .hero-actions,
+    .hero-meta,
+    .pricing-actions,
+    .link-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 24px;
+      border-radius: 980px;
+      font-size: 17px;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--apple-blue);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--apple-blue);
+      color: var(--apple-blue);
+      background: transparent;
+    }
+
+    .hero-actions {
+      margin-top: 10px;
+      margin-bottom: 26px;
+      gap: 16px;
+    }
+
+    .hero-meta {
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .meta-pill {
+      padding: 10px 16px;
+      border-radius: 980px;
+      background: var(--white);
+      color: var(--muted-light);
+      font-size: 14px;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+    }
+
+    .section {
+      padding: 96px 28px;
+    }
+
+    .section-light {
+      background: var(--white);
+    }
+
+    .section-gray {
+      background: var(--light-gray);
+    }
+
+    .section-dark {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      margin-bottom: 12px;
+    }
+
+    .section-dark .section-label {
+      color: var(--muted-dark);
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      text-wrap: balance;
+    }
+
+    .section-copy {
+      max-width: 840px;
+      color: var(--body-light);
+      margin-bottom: 38px;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .section-dark .section-copy {
+      color: var(--body-dark);
+    }
+
+    .feature-grid,
+    .detail-grid,
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .feature-card,
+    .detail-card {
+      border-radius: 22px;
+      padding: 32px 30px;
+    }
+
+    .feature-card {
+      background: var(--surface-dark);
+      box-shadow: var(--shadow-card);
+    }
+
+    .feature-card.alt {
+      background: var(--surface-dark-2);
+    }
+
+    .feature-card h3,
+    .detail-card h3,
+    .pricing-card h3 {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: var(--body-dark);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .detail-card {
+      background: var(--white);
+      box-shadow: 0 0 0 1px var(--hairline-light);
+    }
+
+    .detail-card p,
+    .detail-list li,
+    .pricing-item span,
+    .link-item {
+      color: var(--body-light);
+    }
+
+    .detail-list {
+      list-style: none;
+      display: grid;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .detail-list li {
+      padding-top: 18px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      line-height: 1.8;
+    }
+
+    .detail-list strong,
+    .pricing-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--near-black);
+    }
+
+    .pricing-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .pricing-card {
+      width: 100%;
+      max-width: 760px;
+      border-radius: 28px;
+      padding: 38px 36px;
+      background: var(--white);
+      color: var(--near-black);
+      box-shadow: var(--shadow-card);
+    }
+
+    .pricing-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 0 13px;
+      border-radius: 980px;
+      background: rgba(0, 113, 227, 0.1);
+      color: var(--apple-blue);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .price {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+
+    .price-note {
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -0.015em;
+      color: var(--muted-light);
+    }
+
+    .pricing-copy {
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.65;
+      letter-spacing: -0.02em;
+      color: var(--near-black);
+      margin-bottom: 26px;
+    }
+
+    .pricing-item {
+      padding: 22px 20px 20px;
+      border-radius: 18px;
+      background: var(--light-gray);
+    }
+
+    .pricing-actions {
+      margin-top: 30px;
+      gap: 16px;
+    }
+
+    .pricing-item span {
+      display: block;
+      font-size: 16px;
+      line-height: 1.78;
+    }
+
+    .link-row {
+      gap: 28px;
+    }
+
+    .link-item {
+      text-decoration: none;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .section-dark .link-item {
+      color: var(--link-blue-dark);
+    }
+
+    .footer {
+      padding: 32px 24px 42px;
+      text-align: center;
+      background: var(--light-gray);
+      color: var(--muted-light);
+      font-size: 12px;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+    }
+
+    .footer a {
+      color: var(--link-blue);
+      text-decoration: none;
+    }
+
+    .footer-business {
+      max-width: 1040px;
+      margin: 0 auto 18px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .footer-business-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+    }
+
+    .footer-business strong {
+      color: var(--near-black);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover,
+    .nav-cta:hover,
+    .link-item:hover,
+    .footer a:hover,
+    .nav-links a:hover {
+      opacity: 0.88;
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible,
+    .nav-cta:focus-visible,
+    .nav-links a:focus-visible,
+    .link-item:focus-visible,
+    .footer a:focus-visible {
+      outline: 2px solid var(--apple-blue);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 834px) {
+      h1,
+      .price {
+        font-size: 42px;
+      }
+
+      .hero-copy,
+      .pricing-copy {
+        font-size: 22px;
+      }
+
+      h2 {
+        font-size: 34px;
+      }
+
+      .feature-grid,
+      .detail-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 86px;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      .hero-copy {
+        font-size: 21px;
+      }
+
+      .section,
+      .hero {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html"><img class="brand-icon" src="./kingboard-icon.png" alt=""><span>킹보드</span></a>
+      <ul class="nav-links">
+        <li><a href="#features">기능</a></li>
+        <li><a href="#credits">크레딧</a></li>
+        <li><a href="#pricing">요금</a></li>
+        <li><a href="./feedback.html">건의사항</a></li>
+        <li><a href="./privacy.html">개인정보처리방침</a></li>
+      </ul>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.spellcheck.keyboard">다운로드</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">안드로이드 AI 키보드</p>
+      <h1>맞춤법부터 말투까지.<br>키보드 안에서 끝냅니다.</h1>
+      <p class="hero-copy">문장을 고치는 일도, 분위기를 바꾸는 일도<br>앱을 옮겨 다닐 필요 없이 바로 처리합니다.</p>
+      <p class="hero-subcopy">실시간 교정, 번역, 상황별 말투 변환, 두벌식과 천지인 입력까지 한국어 중심 흐름에 맞춰 설계한 키보드입니다.</p>
+      <p class="hero-highlight">천 원으로 문장의 인상을 바꿔 보세요.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.spellcheck.keyboard">Google Play에서 시작하기</a>
+        <a class="btn-secondary" href="./privacy.html">개인정보처리방침 보기</a>
+      </div>
+      <div class="hero-meta">
+        <span class="meta-pill">매일 무료 50크레딧</span>
+        <span class="meta-pill">광고 보상 500크레딧</span>
+        <span class="meta-pill">프리미엄 월 1,500원</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section section-dark" id="features">
+    <div class="section-inner">
+      <p class="section-label">Features</p>
+      <h2>자주 쓰는 문장 작업을<br>하나의 키보드로 모았습니다.</h2>
+      <p class="section-copy">단순한 입력 도구가 아니라, 문장을 바로 다듬고 상대에 맞는 톤으로 바꾸는 작업 흐름까지 한 번에 담았습니다.</p>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>실시간 교정</h3>
+          <p>맞춤법과 띄어쓰기를 빠르게 다듬어 대화 흐름을 끊지 않도록 돕습니다.</p>
+        </article>
+        <article class="feature-card alt">
+          <h3>키보드 안 번역</h3>
+          <p>입력 중인 문장을 바로 번역해 메시지 앱을 오갈 필요를 줄였습니다.</p>
+        </article>
+        <article class="feature-card alt">
+          <h3>말투 변환</h3>
+          <p>회사용, 고객용, 학부모용, 소개팅 톤처럼 상황에 맞는 인상을 빠르게 고를 수 있습니다.</p>
+        </article>
+        <article class="feature-card">
+          <h3>입력 방식 선택</h3>
+          <p>두벌식과 천지인을 지원해 익숙한 입력 습관을 그대로 유지할 수 있습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light" id="credits">
+    <div class="section-inner">
+      <p class="section-label">Credits</p>
+      <h2>사용량은 단순하게,<br>기대값은 명확하게.</h2>
+      <p class="section-copy">앱 안에서 보이는 크레딧 구조 그대로 정리했습니다. 무료 크레딧으로 가볍게 시작하고, 필요할 때 광고 보상이나 구독으로 이어서 사용할 수 있습니다.</p>
+      <div class="detail-grid">
+        <article class="detail-card">
+          <h3>소모 기준</h3>
+          <ul class="detail-list">
+            <li><strong>교정 10크레딧</strong>짧은 문장부터 메신저 문장 정리까지 빠르게 다듬을 수 있습니다.</li>
+            <li><strong>번역 20크레딧</strong>입력 중인 문장을 다른 언어로 바로 바꿉니다.</li>
+            <li><strong>말투 변환 30크레딧</strong>상황에 맞는 어조와 인상을 더 강하게 정리합니다.</li>
+          </ul>
+        </article>
+        <article class="detail-card">
+          <h3>시작 방식</h3>
+          <ul class="detail-list">
+            <li><strong>매일 무료 50크레딧</strong>매일 자정 기본 크레딧이 자동으로 지급됩니다.</li>
+            <li><strong>광고 보상 500크레딧</strong>필요한 날에는 리워드 광고로 여유 있게 이어서 사용할 수 있습니다.</li>
+            <li><strong>구독 시 자동 지급</strong>선택한 플랜에 따라 매일 크레딧이 자동으로 충전됩니다.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-gray" id="pricing">
+    <div class="section-inner">
+      <p class="section-label">Pricing</p>
+      <h2>앱에서 보이는 구독 플랜 그대로 안내합니다.</h2>
+      <p class="section-copy">사용량에 따라 고를 수 있게 베이직과 프리미엄 두 가지 플랜으로 운영합니다. 둘 다 매일 자동으로 크레딧이 지급되고, 프리미엄은 더 넉넉한 사용량과 할인 가격을 제공합니다.</p>
+      <div class="pricing-wrap">
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <p class="pricing-badge">베이직</p>
+            <h3>가볍게 시작하는 플랜</h3>
+            <div class="price-row">
+              <p class="price">1,000원</p>
+              <p class="price-note">/ 월</p>
+            </div>
+            <p class="pricing-copy">매일 5,000크레딧이 자동으로 지급되는 기본 플랜입니다. 교정, 번역, 말투 변환을 매일 꾸준히 쓰는 분에게 맞춰 두었습니다.</p>
+            <div class="pricing-grid">
+              <div class="pricing-item">
+                <strong>매일 5,000크레딧</strong>
+                <span>구독이 유지되는 동안 매일 자동으로 크레딧이 충전됩니다.</span>
+              </div>
+              <div class="pricing-item">
+                <strong>예상 사용량</strong>
+                <span>맞춤법 500회, 번역 250회, 말투 변환 166회 정도 사용할 수 있습니다.</span>
+              </div>
+            </div>
+          </article>
+          <article class="pricing-card">
+            <p class="pricing-badge">프리미엄 · 25% 할인</p>
+            <h3>더 넉넉하게 쓰는 플랜</h3>
+            <div class="price-row">
+              <p class="price">1,500원</p>
+              <p class="price-note">/ 월 · 정가 2,000원</p>
+            </div>
+            <p class="pricing-copy">매일 10,000크레딧이 자동으로 지급되는 프리미엄 플랜입니다. 더 자주 쓰고, 더 길게 쓰는 분을 위한 구성입니다.</p>
+            <div class="pricing-grid">
+              <div class="pricing-item">
+                <strong>매일 10,000크레딧</strong>
+                <span>구독이 유지되는 동안 매일 자동으로 크레딧이 충전됩니다.</span>
+              </div>
+              <div class="pricing-item">
+                <strong>예상 사용량</strong>
+                <span>맞춤법 1,000회, 번역 500회, 말투 변환 333회 정도 사용할 수 있습니다.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="pricing-actions" style="margin-top: 24px;">
+        <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.spellcheck.keyboard">Google Play에서 다운로드</a>
+        <a class="btn-secondary" href="./feedback.html">건의사항 보내기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="section-inner">
+      <p class="section-label">Links</p>
+      <h2>필요한 링크만 남겼습니다.</h2>
+      <p class="section-copy">다운로드, 개인정보처리방침, 건의사항 페이지로 바로 이동할 수 있습니다.</p>
+      <div class="link-row">
+        <a class="link-item" href="https://play.google.com/store/apps/details?id=com.spellcheck.keyboard">Google Play에서 다운로드</a>
+        <a class="link-item" href="./privacy.html">개인정보처리방침</a>
+        <a class="link-item" href="./feedback.html">건의사항 보내기</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-business" aria-label="사업자 정보">
+      <p class="footer-business-row"><strong>리스폰</strong><span>대표 박동섭</span></p>
+      <p class="footer-business-row">
+        <span>사업자등록번호 219-30-72139</span>
+        <span>통신판매업 신고번호 2026-경북영덕-0014</span>
+        <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=2193072139" target="_blank" rel="noopener noreferrer">사업자정보 확인</a>
+      </p>
+      <p class="footer-business-row">
+        <span>경상북도 영덕군 영덕읍 도매샛길 38, 401호</span>
+        <a href="tel:+821089311622">010-8931-1622</a>
+        <a href="mailto:ehdtjq16221622@gmail.com">ehdtjq16221622@gmail.com</a>
+      </p>
+      <p class="footer-business-row"><span>호스팅서비스 제공자 GitHub, Inc. (GitHub Pages)</span></p>
+    </div>
+    <p>© 2026 킹보드 · <a href="./index.html">홈</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="./feedback.html">건의사항</a></p>
+  </footer>
+</body>
+</html>
