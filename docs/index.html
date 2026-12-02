@@ -3,12 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="AI 맞춤법 교정, 말투 변경, 한·영·일 번역을 키보드 안에서. 일본어 키보드와 번역 기반 언어 학습까지 지원하는 iPhone 키보드 앱 킹보드.">
 <link rel="icon" type="image/png" sizes="180x180" href="./kingboard-icon.png">
 <link rel="apple-touch-icon" href="./kingboard-icon.png">
 <title>킹보드 - AI 맞춤법·말투·번역 키보드 (iPhone)</title>
 <meta name="apple-itunes-app" content="app-id=6762074672">
+<link rel="alternate" hreflang="ko" href="https://ehdtjq16221622-source.github.io/spellcheck-keyboard/">
+<link rel="alternate" hreflang="en" href="https://ehdtjq16221622-source.github.io/spellcheck-keyboard/en/">
+<link rel="alternate" hreflang="ja" href="https://ehdtjq16221622-source.github.io/spellcheck-keyboard/ja/">
+<link rel="alternate" hreflang="x-default" href="https://ehdtjq16221622-source.github.io/spellcheck-keyboard/">
 <link rel="canonical" href="https://ehdtjq16221622-source.github.io/spellcheck-keyboard/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="킹보드">
@@ -36,7 +40,7 @@
       "url": "https://ehdtjq16221622-source.github.io/spellcheck-keyboard/",
       "downloadUrl": "https://apps.apple.com/app/id6762074672",
       "installUrl": "https://apps.apple.com/app/id6762074672",
-      "image": "https://ehdtjq16221622-source.github.io/spellcheck-keyboard/kingboard-icon.png",
+      "image": "https://ehdtjq16221622-source.github.io/spellcheck-keyboard/assets/kingboard-icon.png",
       "inLanguage": [
         "ko",
         "en",
@@ -53,7 +57,7 @@
       "name": "킹보드",
       "alternateName": "Kingboard",
       "url": "https://ehdtjq16221622-source.github.io/spellcheck-keyboard/",
-      "logo": "https://ehdtjq16221622-source.github.io/spellcheck-keyboard/kingboard-icon.png",
+      "logo": "https://ehdtjq16221622-source.github.io/spellcheck-keyboard/assets/kingboard-icon.png",
       "sameAs": [
         "https://apps.apple.com/app/id6762074672",
         "https://instagram.com/_kingboard"
@@ -67,103 +71,50 @@
     }
   ]
 }</script>
-<style>
-:root{
-  --bg:#ffffff; --bg-alt:#f5f5f7; --fg:#1d1d1f; --fg-2:rgba(0,0,0,.72); --fg-3:rgba(0,0,0,.56);
-  --line:rgba(0,0,0,.1); --accent:#0071e3; --accent-fg:#ffffff; --link:#0066cc; --card:#ffffff;
-  --focus:#0071e3;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Hiragino Sans","Noto Sans KR","Noto Sans JP","Helvetica Neue",Helvetica,Arial,sans-serif;
-  color-scheme:light dark;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#000000;--bg-alt:#111113;--fg:#f5f5f7;--fg-2:rgba(255,255,255,.8);--fg-3:rgba(255,255,255,.6);
-    --line:rgba(255,255,255,.14);--accent:#2997ff;--accent-fg:#000000;--link:#2997ff;--card:#1c1c1e;--focus:#2997ff}
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:var(--font);font-size:16px;line-height:1.7;color:var(--fg);background:var(--bg);
-  word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
-a{color:var(--link)}
-:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-img,svg{max-width:100%}
-.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px}
-.top{border-bottom:1px solid var(--line);background:var(--bg)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;min-height:56px}
-.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:17px;color:var(--fg);text-decoration:none}
-.brand img{width:28px;height:28px;border-radius:7px}
-.nav{display:flex;gap:4px}
-.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:14px;color:var(--fg-2);text-decoration:none;border-radius:8px}
-.nav a[aria-current="page"]{color:var(--fg);font-weight:600}
-h1{font-size:30px;line-height:1.25;letter-spacing:-.02em;font-weight:700}
-h2{font-size:20px;line-height:1.35;letter-spacing:-.01em;font-weight:700;margin:32px 0 10px}
-p{margin:0 0 12px;color:var(--fg-2)}
-ul.plain{list-style:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;
-  font:inherit;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--accent)}
-.btn-primary{background:var(--accent);color:var(--accent-fg)}
-.btn-secondary{background:transparent;color:var(--accent)}
-.btn svg{width:18px;height:18px}
-.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.foot{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--line);background:var(--bg-alt);color:var(--fg-3);font-size:13px;line-height:1.7}
-.foot a{color:var(--link)}
-.foot-links{display:flex;flex-wrap:wrap;gap:0 4px;margin-bottom:8px}
-.foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
-@media (min-width:600px){h1{font-size:38px}.wrap{padding:0 24px}}
-
-.hero{padding:40px 0 8px;text-align:left}
-.hero .logo{width:72px;height:72px;border-radius:18px;margin-bottom:20px;box-shadow:0 1px 0 var(--line),0 6px 20px rgba(0,0,0,.12)}
-.hero .lead{font-size:18px;margin:14px 0 24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.cta .btn{flex:1 1 200px}
-.features{list-style:none;margin-top:8px;border-top:1px solid var(--line)}
-.features li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.features .ico{margin-top:3px;color:var(--accent)}
-.features strong{display:block;color:var(--fg);font-size:16px;line-height:1.5;margin-bottom:2px}
-.features span{display:block;color:var(--fg-2);font-size:15px;line-height:1.65}
-.biz p{margin:0 0 2px;font-size:12px;line-height:1.7;color:var(--fg-3)}
-.biz{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.biz a{display:inline-flex;align-items:center;min-height:44px}
-</style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="./index.html"><img src="./kingboard-icon.png" alt="" width="28" height="28">킹보드</a><nav class="nav" aria-label="주요 메뉴"><a href="./index.html" aria-current="page">홈</a><a href="./privacy.html">개인정보처리방침</a><a href="./feedback.html">건의사항</a></nav></div></header>
-<main class="wrap">
-<section class="hero">
-<img class="logo" src="./kingboard-icon.png" alt="킹보드 앱 아이콘" width="72" height="72">
+<div class="lb" id="lb" hidden><a data-t="ja" lang="ja" data-l="ja" href="./ja/" hidden>日本語で見る &rarr;</a><a data-t="en" lang="en" data-l="en" href="./en/" hidden>View in English &rarr;</a><button type="button" id="lb-x" aria-label="Close">&times;</button></div>
+<script>(function(){var s;try{s=localStorage.getItem("kb-lang")}catch(e){}if(s)return;var l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();var t=l.indexOf("ja")===0?"ja":l.indexOf("en")===0?"en":null;if(!t)return;var b=document.getElementById("lb");if(!b)return;var a=b.querySelector("a[data-t="+t+"]");a.hidden=false;b.hidden=false;function sv(v){try{localStorage.setItem("kb-lang",v)}catch(e){}}a.addEventListener("click",function(){sv(t)});document.getElementById("lb-x").addEventListener("click",function(){sv("ko");b.hidden=true})})();</script>
+<div class="hero">
+<div class="haze v"></div><div class="haze p"></div><div class="haze m"></div>
+<header class="nav"><div class="wrap wrap-nav"><div class="in"><a class="brand" href="./index.html"><img src="./assets/kingboard-icon.png" alt="" width="32" height="32">킹보드</a><div class="navr"><nav class="menu" aria-label="주요 메뉴"><a href="./privacy.html"><span class="hide-m">개인정보처리방침</span><span class="show-m">개인정보</span></a><a href="./feedback.html"><span class="hide-m">건의사항</span><span class="show-m">건의</span></a></nav><div class="lsw" role="group" aria-label="Language / 언어 / 言語"><a href="./" lang="ko" hreflang="ko" data-l="ko" aria-label="한국어" aria-current="true">KO</a><a href="./en/" lang="en" hreflang="en" data-l="en" aria-label="English">EN</a><a href="./ja/" lang="ja" hreflang="ja" data-l="ja" aria-label="日本語">JA</a></div></div></div></div></header>
+<div class="wrap hero-copy">
 <h1>맞춤법부터 말투까지,<br>키보드 안에서.</h1>
-<p class="lead">킹보드는 iPhone용 AI 키보드입니다. 글을 쓰다가 앱을 옮기지 않고 바로 고치고, 바꾸고, 번역하세요.</p>
-<div class="cta">
-<a class="btn btn-primary" href="https://apps.apple.com/app/id6762074672" rel="noopener">App Store에서 받기</a>
+<p>글을 쓰다가 앱을 옮기지 않고 바로 고치고, 바꾸고, 번역하세요.<br>키캡 테마와 소리까지 내 취향대로.</p>
+<a class="store" href="https://apps.apple.com/app/id6762074672" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App Store에서 받기</a>
 </div>
-</section>
-<section aria-labelledby="f">
-<h2 id="f">주요 기능</h2>
-<ul class="features">
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/><path d="m16 20 2 2 4-4"/></svg><div><strong>AI 맞춤법·문법 교정</strong><span>문장을 자연스럽게 다듬어 줍니다. 입력을 잠시 멈추면 자동으로 교정하는 기능도 있고, 설정에서 끌 수 있습니다.</span></div></li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><strong>말투 변경</strong><span>정중하게, 편하게 등 원하는 말투로 바꿉니다. 나만의 말투도 직접 만들 수 있습니다.</span></div></li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><div><strong>번역</strong><span>한국어, 영어, 일본어 사이를 키보드 안에서 바로 번역합니다.</span></div></li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><div><strong>언어 학습</strong><span>내가 번역한 문장으로 학습 자료를 만들어 복습할 수 있습니다.</span></div></li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg><div><strong>한국어·영어·일본어 키보드</strong><span>일본어 가나-한자 변환은 기기 안에서 처리합니다.</span></div></li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg><div><strong>클립보드와 메모</strong><span>자주 쓰는 문구와 복사한 내용을 키보드에서 바로 꺼내 씁니다.</span></div></li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><div><strong>테마와 배경 사진</strong><span>키보드 색상과 배경 사진을 내 취향대로 바꿉니다.</span></div></li>
-</ul>
-</section>
-<section>
-<h2>더 알아보기</h2>
-<div class="cta">
-<a class="btn btn-secondary" href="./privacy.html">개인정보처리방침</a>
-<a class="btn btn-secondary" href="./feedback.html">건의사항 보내기</a>
+<div class="phone"><img src="./assets/hero-phone.webp" alt="킹보드 키보드로 문장을 교정한 화면 예시" width="880" height="1776"></div>
 </div>
-</section>
+<main class="sheet">
+<section class="sec" aria-labelledby="h-ex"><div class="wrap">
+<div class="sec-head"><h2 id="h-ex">써 보면 이렇게</h2><p>앱을 옮기지 않고,<br class="show-m"> 키보드에서 바로 고치고 바꾸고 번역해요.</p></div>
+<div class="ex-list"><article class="ex t-violet"><div class="chips"><span class="chip on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/><path d="m16 20 2 2 4-4"/></svg>교정</span><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>말투</span><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>번역</span></div><div class="line"><div class="bub src"><span>오늘 회의</span><span class="err">몇시에 할꺼에요</span><span>?</span></div></div><div class="arrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div><div class="line r"><div class="bub out">오늘 회의 몇 시에 할 거예요?</div></div><div class="line r"><span class="tag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>교정됨</span></div></article><article class="ex t-blue"><div class="chips"><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/><path d="m16 20 2 2 4-4"/></svg>교정</span><span class="chip on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>말투</span><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>번역</span></div><div class="line"><div class="bub src"><span>내일 늦을 듯</span></div></div><div class="arrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div><div class="line r"><div class="bub out">내일 조금 늦을 것 같습니다.</div></div><div class="line r"><span class="tag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>말투 변경</span></div></article><article class="ex t-green"><div class="chips"><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/><path d="m16 20 2 2 4-4"/></svg>교정</span><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>말투</span><span class="chip on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>번역</span></div><div class="line"><div class="bub src"><span>고마워요</span></div></div><div class="arrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div><div class="line r"><div class="outw"><div class="bub out"><span lang="ja">ありがとうございます</span></div><div class="pron"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg><span>[아리가토- 고자이마스]</span></div></div></div><div class="line r"><span class="tag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>번역됨</span></div></article></div>
+</div></section>
+<section class="sec" aria-labelledby="h-kc"><div class="wrap"><div class="show">
+<div class="show-copy"><h2 id="h-kc">매일 두드리는 곳을,<br>내 취향으로.</h2><p>키캡부터 키소리,<br>나만의 커스텀 테마까지.</p></div>
+<div class="kc-box"><div class="kc-scroll"><figure class="kc"><img src="./assets/keycaps/white.webp" alt="iOS 기본 키캡 테마 키보드" width="800" height="448" loading="lazy"><figcaption class="cap"><i style="background:#F4F4F5"></i>iOS 기본</figcaption></figure><figure class="kc"><img src="./assets/keycaps/pink.webp" alt="핑크 키캡 테마 키보드" width="800" height="448" loading="lazy"><figcaption class="cap"><i style="background:#F4A7B9"></i>핑크</figcaption></figure><figure class="kc"><img src="./assets/keycaps/peach.webp" alt="피치 키캡 테마 키보드" width="800" height="448" loading="lazy"><figcaption class="cap"><i style="background:#F2B48C"></i>피치</figcaption></figure><figure class="kc"><img src="./assets/keycaps/mint.webp" alt="민트 키캡 테마 키보드" width="800" height="448" loading="lazy"><figcaption class="cap"><i style="background:#8FD3B0"></i>민트</figcaption></figure><figure class="kc"><img src="./assets/keycaps/lavender.webp" alt="라벤더 키캡 테마 키보드" width="800" height="448" loading="lazy"><figcaption class="cap"><i style="background:#B9A6EE"></i>라벤더</figcaption></figure><figure class="kc"><img src="./assets/keycaps/sky.webp" alt="스카이 키캡 테마 키보드" width="800" height="448" loading="lazy"><figcaption class="cap"><i style="background:#9CC4EE"></i>스카이</figcaption></figure></div><div class="kc-extra"><div class="sw"><i style="background:#F4F4F5"></i><i style="background:#A3B18A"></i><i style="background:#93B5D9"></i><i style="background:#E7A1B0"></i><i style="background:#1A1A1A"></i></div><span class="snd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>키캡 소리</span></div></div>
+</div></div></section>
+<section class="sec" aria-labelledby="h-ft"><div class="wrap">
+<div class="sec-head"><h2 id="h-ft">키보드 하나에 다 담았어요.</h2><p>쓰기, 외국어, 꾸미기, 자주 쓰는 말까지.</p></div>
+<div class="feat"><article class="fc t-violet"><div class="lab">쓰기</div><div class="items"><div class="it"><b>AI 맞춤법·문법 교정</b><span>입력을 멈추면 자동으로 교정해요.<br>설정에서 끌 수 있어요.</span></div><div class="it"><b>말투 변경</b><span>상사에게도, 친구에게도, 버튼 하나로.<br>나만의 말투도 만들 수 있어요.</span></div></div><div class="vis"><div class="vs"><div class="bubw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/><path d="m16 20 2 2 4-4"/></svg>오늘 회의 몇 시에 할 거예요?</div><div class="tb"><span class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/><path d="m16 20 2 2 4-4"/></svg>교정</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>말투</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>번역</span></div></div></div></article><article class="fc t-blue"><div class="lab">언어</div><div class="items"><div class="it"><b>한·영·일 번역</b><span>번역 결과 아래에 한글 발음이 함께 떠서,<br> 바로 읽고 소리로 들을 수 있어요.</span></div><div class="it"><b>외국어 공부</b><span>문법·단어 외우기 없이, 오늘 내가 한 말로</span></div><div class="it"><b>한·영·일 키보드</b><span>일본어 가나→한자 변환은 기기 안에서</span></div></div><div class="vis"><div class="study"><h3>오늘도 한 문장부터</h3><div class="days"><div class="day"><i class="ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>월</div><div class="day"><i class="ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>화</div><div class="day"><i class="ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>수</div><div class="day"><i class="ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>목</div><div class="day"><i class=""></i>금</div><div class="day"><i class=""></i>토</div><div class="day"><i class=""></i>일</div></div><div class="sbtn">공부 시작하기</div></div></div></article><article class="fc t-rose"><div class="lab">꾸미기</div><div class="items"><div class="it"><b>키캡 테마</b><span>색과 모양을 골라 나만의 키캡으로</span></div><div class="it"><b>키캡 소리</b><span>종류별 키캡 소리를 골라서</span></div><div class="it"><b>배경 사진</b><span>키보드 배경을 내 사진으로</span></div></div><div class="vis"><div class="vs" style="gap:16px"><div class="sw"><i style="background:#F4F4F5"></i><i style="background:#A3B18A"></i><i style="background:#93B5D9"></i><i style="background:#E7A1B0"></i><i style="background:#1A1A1A"></i></div><span class="snd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>키캡 소리</span></div></div></article><article class="fc t-green"><div class="lab">바로 쓰기</div><div class="items"><div class="it"><b>자주 쓰는 말</b><span>주소, 계좌, 영업시간 안내도 탭 한 번에</span></div><div class="it"><b>링크 모음</b><span>공유로 모아 두고, 키보드에서 바로 확인</span></div><div class="it"><b>할 일</b><span>키보드에서 바로 할 일을 적고 확인해요.</span></div><div class="it"><b>클립보드·메모</b><span>복사한 글과 저장한 메모를 키보드에서 바로 꺼내 써요.</span></div></div><div class="vis"><div class="pillrow"><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>주소</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>계좌</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>영업시간</span><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>링크 모음</span></div></div></article></div>
+</div></section>
+<section class="sec tr-sec" aria-labelledby="h-tr"><div class="wrap"><div class="tr">
+<div class="tr-l"><h2 id="h-tr">안심하고 쓰세요</h2>
+<div class="chk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>비밀번호 입력칸의 글은 보내지 않아요</span></div>
+<div class="chk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>일반 키 입력은 저장하지 않아요</span></div>
+<div class="chk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>자동 교정은 언제든 끌 수 있어요</span></div></div>
+<div class="dl"><img src="./assets/kingboard-icon.png" alt="킹보드 앱 아이콘" width="112" height="112" loading="lazy">
+<div class="dl-b"><a class="store big" href="https://apps.apple.com/app/id6762074672" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App Store에서 받기</a><p>문의는 인스타그램 <a href="https://instagram.com/_kingboard" target="_blank" rel="noopener">@_kingboard</a></p></div></div>
+</div></div></section>
 </main>
-<footer class="foot"><div class="wrap">
-<div class="foot-links"><a href="./index.html">홈</a><a href="./privacy.html">개인정보처리방침</a><a href="./feedback.html">건의사항</a><a href="https://instagram.com/_kingboard" target="_blank" rel="noopener">인스타그램</a></div>
-<div class="biz" aria-label="사업자 정보">
+<footer class="foot"><div class="wrap"><div class="foot-links"><a href="./privacy.html">개인정보처리방침</a><a href="./feedback.html">건의사항</a><a href="https://instagram.com/_kingboard" target="_blank" rel="noopener">인스타그램</a></div><div class="biz" aria-label="사업자 정보">
 <p>상호 리스폰 (서비스명 킹보드) · 대표자 박동섭</p>
 <p>사업자등록번호 219-30-72139 · 통신판매업 신고번호 2026-경북영덕-0014 · <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=2193072139" target="_blank" rel="noopener noreferrer">사업자정보 확인</a></p>
 <p>전화 <a href="tel:+821089311622">010-8931-1622</a> · 주소 경상북도 영덕군 영덕읍 도매샛길 38, 401호 · 이메일 <a href="mailto:ehdtjq16221622@gmail.com">ehdtjq16221622@gmail.com</a></p>
 <p>호스팅서비스 제공자 GitHub, Inc. (GitHub Pages)</p>
-</div>
-</div></footer>
+</div></div></footer>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-l]");if(a){try{localStorage.setItem("kb-lang",a.getAttribute("data-l"))}catch(x){}}});</script>
 </body>
 </html>

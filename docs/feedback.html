@@ -3,11 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="킹보드에 문의, 버그 신고, 기능 요청, 의견을 인스타그램 DM으로 보내는 방법을 안내합니다.">
 <link rel="icon" type="image/png" sizes="180x180" href="./kingboard-icon.png">
 <link rel="apple-touch-icon" href="./kingboard-icon.png">
 <title>건의사항 - 킹보드</title>
+<link rel="alternate" hreflang="ko" href="https://ehdtjq16221622-source.github.io/spellcheck-keyboard/feedback.html">
+<link rel="alternate" hreflang="en" href="https://ehdtjq16221622-source.github.io/spellcheck-keyboard/en/feedback.html">
+<link rel="alternate" hreflang="ja" href="https://ehdtjq16221622-source.github.io/spellcheck-keyboard/ja/feedback.html">
+<link rel="alternate" hreflang="x-default" href="https://ehdtjq16221622-source.github.io/spellcheck-keyboard/feedback.html">
 <link rel="canonical" href="https://ehdtjq16221622-source.github.io/spellcheck-keyboard/feedback.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="킹보드">
@@ -23,79 +27,16 @@
 <meta name="twitter:title" content="건의사항 - 킹보드">
 <meta name="twitter:description" content="킹보드에 문의, 버그 신고, 기능 요청, 의견을 인스타그램 DM으로 보내는 방법을 안내합니다.">
 <meta name="twitter:image" content="https://ehdtjq16221622-source.github.io/spellcheck-keyboard/og-image.png">
-<style>
-:root{
-  --bg:#ffffff; --bg-alt:#f5f5f7; --fg:#1d1d1f; --fg-2:rgba(0,0,0,.72); --fg-3:rgba(0,0,0,.56);
-  --line:rgba(0,0,0,.1); --accent:#0071e3; --accent-fg:#ffffff; --link:#0066cc; --card:#ffffff;
-  --focus:#0071e3;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Hiragino Sans","Noto Sans KR","Noto Sans JP","Helvetica Neue",Helvetica,Arial,sans-serif;
-  color-scheme:light dark;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#000000;--bg-alt:#111113;--fg:#f5f5f7;--fg-2:rgba(255,255,255,.8);--fg-3:rgba(255,255,255,.6);
-    --line:rgba(255,255,255,.14);--accent:#2997ff;--accent-fg:#000000;--link:#2997ff;--card:#1c1c1e;--focus:#2997ff}
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:var(--font);font-size:16px;line-height:1.7;color:var(--fg);background:var(--bg);
-  word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
-a{color:var(--link)}
-:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-img,svg{max-width:100%}
-.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px}
-.top{border-bottom:1px solid var(--line);background:var(--bg)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;min-height:56px}
-.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:17px;color:var(--fg);text-decoration:none}
-.brand img{width:28px;height:28px;border-radius:7px}
-.nav{display:flex;gap:4px}
-.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:14px;color:var(--fg-2);text-decoration:none;border-radius:8px}
-.nav a[aria-current="page"]{color:var(--fg);font-weight:600}
-h1{font-size:30px;line-height:1.25;letter-spacing:-.02em;font-weight:700}
-h2{font-size:20px;line-height:1.35;letter-spacing:-.01em;font-weight:700;margin:32px 0 10px}
-p{margin:0 0 12px;color:var(--fg-2)}
-ul.plain{list-style:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;
-  font:inherit;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--accent)}
-.btn-primary{background:var(--accent);color:var(--accent-fg)}
-.btn-secondary{background:transparent;color:var(--accent)}
-.btn svg{width:18px;height:18px}
-.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.foot{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--line);background:var(--bg-alt);color:var(--fg-3);font-size:13px;line-height:1.7}
-.foot a{color:var(--link)}
-.foot-links{display:flex;flex-wrap:wrap;gap:0 4px;margin-bottom:8px}
-.foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
-@media (min-width:600px){h1{font-size:38px}.wrap{padding:0 24px}}
-
-.page{padding:32px 0 0}
-.page .lead{font-size:17px;margin-top:12px}
-.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;margin:0}
-.cats legend{font-weight:600;color:var(--fg);margin-bottom:8px;padding:0}
-.cat{position:relative}
-.cat input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.cat span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;border:1px solid var(--line);border-radius:12px;
-  background:var(--card);color:var(--fg);font-size:15px;text-align:center}
-.cat input:checked + span{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);color:var(--accent);font-weight:600}
-.cat input:focus-visible + span{outline:2px solid var(--focus);outline-offset:2px}
-label.f{display:block;margin-top:20px;font-weight:600;color:var(--fg)}
-.field{display:block;width:100%;margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);
-  color:var(--fg);font:inherit;font-size:16px;line-height:1.6;min-height:48px}
-textarea.field{min-height:180px;resize:vertical}
-.field::placeholder{color:var(--fg-3)}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.actions .btn{flex:1 1 180px}
-.status{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg-alt);border:1px solid var(--line);color:var(--fg);font-size:15px;line-height:1.65}
-.status[hidden]{display:none}
-.tips{margin:0 0 4px;padding-left:22px;color:var(--fg-2)}
-.tips li{margin-bottom:6px}
-.hint{margin-top:28px;font-size:14px;color:var(--fg-3)}
-</style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="./index.html"><img src="./kingboard-icon.png" alt="" width="28" height="28">킹보드</a><nav class="nav" aria-label="주요 메뉴"><a href="./index.html">홈</a><a href="./privacy.html">개인정보처리방침</a><a href="./feedback.html" aria-current="page">건의사항</a></nav></div></header>
-<main class="wrap page">
-<h1>건의사항</h1>
-<p class="lead">질문, 버그 신고, 기능 요청, 의견, 계정 삭제·개인정보 요청은 모두 개발자 인스타그램 DM으로 받습니다.</p>
-<div class="actions"><a class="btn btn-primary" href="https://instagram.com/_kingboard" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>인스타그램으로 문의하기</a></div>
+<div class="lb" id="lb" hidden><a data-t="ja" lang="ja" data-l="ja" href="./ja/feedback.html" hidden>日本語で見る &rarr;</a><a data-t="en" lang="en" data-l="en" href="./en/feedback.html" hidden>View in English &rarr;</a><button type="button" id="lb-x" aria-label="Close">&times;</button></div>
+<script>(function(){var s;try{s=localStorage.getItem("kb-lang")}catch(e){}if(s)return;var l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();var t=l.indexOf("ja")===0?"ja":l.indexOf("en")===0?"en":null;if(!t)return;var b=document.getElementById("lb");if(!b)return;var a=b.querySelector("a[data-t="+t+"]");a.hidden=false;b.hidden=false;function sv(v){try{localStorage.setItem("kb-lang",v)}catch(e){}}a.addEventListener("click",function(){sv(t)});document.getElementById("lb-x").addEventListener("click",function(){sv("ko");b.hidden=true})})();</script>
+<div class="band"><div class="haze v"></div><div class="haze p"></div><div class="haze m"></div><header class="nav"><div class="wrap wrap-nav"><div class="in"><a class="brand" href="./index.html"><img src="./assets/kingboard-icon.png" alt="" width="32" height="32">킹보드</a><div class="navr"><nav class="menu" aria-label="주요 메뉴"><a href="./privacy.html"><span class="hide-m">개인정보처리방침</span><span class="show-m">개인정보</span></a><a href="./feedback.html" aria-current="page"><span class="hide-m">건의사항</span><span class="show-m">건의</span></a></nav><div class="lsw" role="group" aria-label="Language / 언어 / 言語"><a href="./feedback.html" lang="ko" hreflang="ko" data-l="ko" aria-label="한국어" aria-current="true">KO</a><a href="./en/feedback.html" lang="en" hreflang="en" data-l="en" aria-label="English">EN</a><a href="./ja/feedback.html" lang="ja" hreflang="ja" data-l="ja" aria-label="日本語">JA</a></div></div></div></div></header>
+<div class="wrap band-copy"><h1>건의사항</h1><p>질문, 버그 신고, 기능 요청, 의견, 계정 삭제·개인정보 요청은 모두 개발자 인스타그램 DM으로 받습니다.</p></div></div>
+<main class="read"><div class="wrap"><div class="narrow doc">
+<a class="store ig" href="https://instagram.com/_kingboard" target="_blank" rel="noopener"><svg class="ic" style="width:24px;height:24px" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>인스타그램으로 문의하기</a>
 <h2>이렇게 적어 주시면 빨라요</h2>
 <ul class="tips">
 <li>어떤 일이 있었는지, 기대한 결과는 무엇인지</li>
@@ -105,9 +46,8 @@ textarea.field{min-height:180px;resize:vertical}
 <li>계정 삭제를 요청한다면 앱에 표시된 계정 ID</li>
 </ul>
 <p class="hint">비밀번호, 카드번호 같은 민감한 정보는 보내지 마세요. 보내 주신 내용은 답변과 서비스 개선에만 사용합니다.</p>
-</main>
-<footer class="foot"><div class="wrap">
-<div class="foot-links"><a href="./index.html">홈</a><a href="./privacy.html">개인정보처리방침</a><a href="./feedback.html">건의사항</a><a href="https://instagram.com/_kingboard" target="_blank" rel="noopener">인스타그램</a></div>
-</div></footer>
+</div></div></main>
+<footer class="foot"><div class="wrap"><div class="foot-links"><a href="./index.html">홈</a><a href="./privacy.html">개인정보처리방침</a><a href="./feedback.html">건의사항</a><a href="https://instagram.com/_kingboard" target="_blank" rel="noopener">인스타그램</a></div></div></footer>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-l]");if(a){try{localStorage.setItem("kb-lang",a.getAttribute("data-l"))}catch(x){}}});</script>
 </body>
 </html>
