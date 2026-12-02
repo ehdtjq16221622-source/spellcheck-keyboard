@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="킹보드에 버그 신고, 기능 요청, 의견을 보내는 방법을 안내합니다.">
+<meta name="description" content="킹보드에 문의, 버그 신고, 기능 요청, 의견을 인스타그램으로 보내는 방법을 안내합니다.">
 <link rel="icon" type="image/png" sizes="180x180" href="./kingboard-icon.png">
 <link rel="apple-touch-icon" href="./kingboard-icon.png">
 <title>건의사항 - 킹보드</title>
@@ -70,6 +70,8 @@ textarea.field{min-height:180px;resize:vertical}
 .actions .btn{flex:1 1 180px}
 .status{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg-alt);border:1px solid var(--line);color:var(--fg);font-size:15px;line-height:1.65}
 .status[hidden]{display:none}
+.tips{margin:0 0 4px;padding-left:22px;color:var(--fg-2)}
+.tips li{margin-bottom:6px}
 .hint{margin-top:28px;font-size:14px;color:var(--fg-3)}
 </style>
 </head>
@@ -77,72 +79,20 @@ textarea.field{min-height:180px;resize:vertical}
 <header class="top"><div class="wrap"><a class="brand" href="./index.html"><img src="./kingboard-icon.png" alt="" width="28" height="28">킹보드</a><nav class="nav" aria-label="주요 메뉴"><a href="./index.html">홈</a><a href="./privacy.html">개인정보처리방침</a><a href="./feedback.html" aria-current="page">건의사항</a></nav></div></header>
 <main class="wrap page">
 <h1>건의사항</h1>
-<p class="lead">버그, 기능 요청, 교정·번역 결과에 대한 의견을 남겨 주세요. 아래 내용을 적고 버튼을 누르면 메일 앱에 작성된 메일이 열립니다. 메일 앱에서 직접 보내기를 눌러야 전달됩니다.</p>
-
-<form id="fb" novalidate>
-<fieldset class="cats">
-<legend>유형</legend>
-<label class="cat"><input type="radio" name="cat" value="버그 신고"><span>버그 신고</span></label>
-<label class="cat"><input type="radio" name="cat" value="기능 요청"><span>기능 요청</span></label>
-<label class="cat"><input type="radio" name="cat" value="교정·번역 품질"><span>교정·번역 품질</span></label>
-<label class="cat"><input type="radio" name="cat" value="기타"><span>기타</span></label>
-</fieldset>
-
-<label class="f" for="t">제목</label>
-<input class="field" id="t" type="text" maxlength="100" placeholder="한 줄로 요약해 주세요" autocomplete="off">
-
-<label class="f" for="c">내용</label>
-<textarea class="field" id="c" placeholder="어떤 앱에서 어떤 상황이었는지, 기대한 결과는 무엇인지 적어 주세요."></textarea>
-
-<div class="actions">
-<button class="btn btn-primary" type="submit">메일 앱으로 작성하기</button>
-<button class="btn btn-secondary" type="button" id="copy">내용 복사</button>
-</div>
-<p class="status" id="st" role="status" aria-live="polite" hidden></p>
-</form>
-
-<p class="hint">비밀번호, 카드번호 같은 민감한 정보는 적지 마세요. 메일 앱이 열리지 않으면 &lsquo;내용 복사&rsquo;를 누른 뒤 <strong id="to"><a href="mailto:ehdtjq16221622@gmail.com">ehdtjq16221622@gmail.com</a></strong> 로 직접 보내 주세요. 보내 주신 내용은 답변과 서비스 개선에만 사용합니다.</p>
+<p class="lead">질문, 버그 신고, 기능 요청, 의견, 계정 삭제·개인정보 요청은 모두 개발자 인스타그램 DM으로 받습니다.</p>
+<div class="actions"><a class="btn btn-primary" href="https://instagram.com/_kingboard" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>인스타그램으로 문의하기</a></div>
+<h2>이렇게 적어 주시면 빨라요</h2>
+<ul class="tips">
+<li>어떤 일이 있었는지, 기대한 결과는 무엇인지</li>
+<li>어느 앱과 어느 화면에서 일어났는지</li>
+<li>사용 중인 iOS 버전</li>
+<li>가능하면 화면 캡처</li>
+<li>계정 삭제를 요청한다면 앱에 표시된 계정 ID</li>
+</ul>
+<p class="hint">비밀번호, 카드번호 같은 민감한 정보는 보내지 마세요. 보내 주신 내용은 답변과 서비스 개선에만 사용합니다.</p>
 </main>
 <footer class="foot"><div class="wrap">
-<div class="foot-links"><a href="./index.html">홈</a><a href="./privacy.html">개인정보처리방침</a><a href="./feedback.html">건의사항</a></div>
+<div class="foot-links"><a href="./index.html">홈</a><a href="./privacy.html">개인정보처리방침</a><a href="./feedback.html">건의사항</a><a href="https://instagram.com/_kingboard" target="_blank" rel="noopener">인스타그램</a></div>
 </div></footer>
-<script>
-(function () {
-  var TO = "ehdtjq16221622@gmail.com";
-  var st = document.getElementById("st");
-  function say(m) { st.textContent = m; st.hidden = false; }
-  function build() {
-    var r = document.querySelector('input[name="cat"]:checked');
-    var t = document.getElementById("t").value.trim();
-    var c = document.getElementById("c").value.trim();
-    if (!r) { say("유형을 선택해 주세요."); return null; }
-    if (!t) { say("제목을 입력해 주세요."); document.getElementById("t").focus(); return null; }
-    if (!c) { say("내용을 입력해 주세요."); document.getElementById("c").focus(); return null; }
-    return { subject: "[킹보드 건의] [" + r.value + "] " + t, body: "유형: " + r.value + "
-제목: " + t + "
-
-내용:
-" + c };
-  }
-  document.getElementById("fb").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var m = build();
-    if (!m) return;
-    say("메일 앱을 여는 중입니다. 메일 앱이 열리면 내용을 확인하고 '보내기'를 눌러 주세요. 보내기 전에는 전달되지 않습니다.");
-    window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body);
-  });
-  document.getElementById("copy").addEventListener("click", function () {
-    var m = build();
-    if (!m) return;
-    var text = "받는 사람: " + TO + "
-제목: " + m.subject + "
-
-" + m.body;
-    function ok() { say("내용을 복사했습니다. 메일 앱에 붙여넣어 " + TO + " 로 보내 주세요. 아직 전송되지 않았습니다."); }
-    function fail() { say("복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요."); }
-    try { navigator.clipboard.writeText(text).then(ok, fail); } catch (err) { fail(); }
-  });
-})();
-</script>
 </body>
 </html>
