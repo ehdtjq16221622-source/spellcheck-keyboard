@@ -1,679 +1,239 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="application-name" content="킹보드: 맞춤법·말투 AI 키보드">
-  <meta name="apple-mobile-web-app-title" content="킹보드">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" type="image/png" sizes="180x180" href="./kingboard-icon.png">
-  <link rel="apple-touch-icon" href="./kingboard-icon.png">
-  <title>개인정보처리방침 - 킹보드: 맞춤법·말투 AI 키보드</title>
-  <style>
-    :root {
-      --black: #000000;
-      --near-black: #1d1d1f;
-      --light-gray: #f5f5f7;
-      --white: #ffffff;
-      --apple-blue: #0071e3;
-      --link-blue: #0066cc;
-      --link-blue-dark: #2997ff;
-      --body-light: rgba(0, 0, 0, 0.78);
-      --body-dark: rgba(255, 255, 255, 0.82);
-      --muted-light: rgba(0, 0, 0, 0.56);
-      --muted-dark: rgba(255, 255, 255, 0.62);
-      --surface-dark: #272729;
-      --hairline-light: rgba(0, 0, 0, 0.08);
-      --shadow-card: rgba(0, 0, 0, 0.2) 3px 5px 30px 0;
-      --nav-bg: rgba(0, 0, 0, 0.8);
-      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="킹보드 개인정보처리방침 / Kingboard Privacy Policy / キングボード プライバシーポリシー">
+<link rel="icon" type="image/png" sizes="180x180" href="./kingboard-icon.png">
+<link rel="apple-touch-icon" href="./kingboard-icon.png">
+<title>개인정보처리방침 - 킹보드 (Privacy Policy)</title>
+<style>
+:root{
+  --bg:#ffffff; --bg-alt:#f5f5f7; --fg:#1d1d1f; --fg-2:rgba(0,0,0,.72); --fg-3:rgba(0,0,0,.56);
+  --line:rgba(0,0,0,.1); --accent:#0071e3; --accent-fg:#ffffff; --link:#0066cc; --card:#ffffff;
+  --focus:#0071e3;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Hiragino Sans","Noto Sans KR","Noto Sans JP","Helvetica Neue",Helvetica,Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#000000;--bg-alt:#111113;--fg:#f5f5f7;--fg-2:rgba(255,255,255,.8);--fg-3:rgba(255,255,255,.6);
+    --line:rgba(255,255,255,.14);--accent:#2997ff;--accent-fg:#000000;--link:#2997ff;--card:#1c1c1e;--focus:#2997ff}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-size:16px;line-height:1.7;color:var(--fg);background:var(--bg);
+  word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+img,svg{max-width:100%}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;min-height:56px}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:17px;color:var(--fg);text-decoration:none}
+.brand img{width:28px;height:28px;border-radius:7px}
+.nav{display:flex;gap:4px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:14px;color:var(--fg-2);text-decoration:none;border-radius:8px}
+.nav a[aria-current="page"]{color:var(--fg);font-weight:600}
+h1{font-size:30px;line-height:1.25;letter-spacing:-.02em;font-weight:700}
+h2{font-size:20px;line-height:1.35;letter-spacing:-.01em;font-weight:700;margin:32px 0 10px}
+p{margin:0 0 12px;color:var(--fg-2)}
+ul.plain{list-style:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;
+  font:inherit;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--accent)}
+.btn-primary{background:var(--accent);color:var(--accent-fg)}
+.btn-secondary{background:transparent;color:var(--accent)}
+.btn svg{width:18px;height:18px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.foot{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--line);background:var(--bg-alt);color:var(--fg-3);font-size:13px;line-height:1.7}
+.foot a{color:var(--link)}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 4px;margin-bottom:8px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
+@media (min-width:600px){h1{font-size:38px}.wrap{padding:0 24px}}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: var(--font-text);
-      font-size: 17px;
-      line-height: 1.72;
-      letter-spacing: -0.01em;
-      color: var(--near-black);
-      background: var(--white);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      word-break: keep-all;
-      overflow-wrap: anywhere;
-      line-break: strict;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    p,
-    li,
-    span,
-    a {
-      word-break: keep-all;
-      overflow-wrap: anywhere;
-      line-break: strict;
-      text-wrap: pretty;
-    }
-
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      height: 48px;
-      background: var(--nav-bg);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-    }
-
-    .nav-inner {
-      max-width: 1160px;
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand,
-    .nav-links a,
-    .nav-cta {
-      text-decoration: none;
-      color: var(--white);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-
-    .brand-icon {
-      width: 22px;
-      height: 22px;
-      flex: 0 0 22px;
-      border-radius: 5px;
-      object-fit: cover;
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-links a {
-      font-size: 12px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.82);
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 28px;
-      padding: 0 12px;
-      border-radius: 980px;
-      background: var(--apple-blue);
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .hero {
-      background: var(--light-gray);
-      padding: 104px 28px 72px;
-      text-align: center;
-    }
-
-    .hero-inner,
-    .section-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-    }
-
-    .eyebrow {
-      font-size: 20px;
-      font-weight: 600;
-      line-height: 1.5;
-      letter-spacing: -0.02em;
-      color: var(--apple-blue);
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-family: var(--font-display);
-      font-size: 54px;
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-      color: var(--near-black);
-      margin-bottom: 18px;
-      text-wrap: balance;
-    }
-
-    .hero-copy {
-      max-width: 880px;
-      margin: 0 auto 16px;
-      font-size: 20px;
-      line-height: 1.82;
-      color: var(--body-light);
-    }
-
-    .updated {
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--muted-light);
-    }
-
-    .section {
-      padding: 92px 28px;
-    }
-
-    .section-light {
-      background: var(--white);
-    }
-
-    .section-gray {
-      background: var(--light-gray);
-    }
-
-    .section-dark {
-      background: var(--black);
-      color: var(--white);
-    }
-
-    .notice {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 28px 28px;
-      border-radius: 22px;
-      background: var(--white);
-      box-shadow: 0 0 0 1px var(--hairline-light);
-      color: var(--body-light);
-      text-align: left;
-      font-size: 18px;
-      line-height: 1.85;
-    }
-
-    .section-label {
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.5;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted-light);
-      margin-bottom: 12px;
-    }
-
-    .section-dark .section-label {
-      color: var(--muted-dark);
-    }
-
-    h2 {
-      font-family: var(--font-display);
-      font-size: 42px;
-      font-weight: 600;
-      line-height: 1.24;
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
-      text-wrap: balance;
-    }
-
-    .section-copy {
-      max-width: 860px;
-      color: var(--body-light);
-      margin-bottom: 34px;
-      font-size: 18px;
-      line-height: 1.82;
-    }
-
-    .section-dark .section-copy {
-      color: var(--body-dark);
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .card {
-      border-radius: 22px;
-      padding: 32px 30px;
-      background: var(--white);
-      box-shadow: 0 0 0 1px var(--hairline-light);
-    }
-
-    .section-dark .card {
-      background: var(--surface-dark);
-      box-shadow: var(--shadow-card);
-    }
-
-    .card h3 {
-      font-family: var(--font-display);
-      font-size: 30px;
-      font-weight: 400;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-
-    .card p,
-    .card li {
-      color: var(--body-light);
-      font-size: 17px;
-      line-height: 1.82;
-    }
-
-    .section-dark .card p,
-    .section-dark .card li {
-      color: var(--body-dark);
-    }
-
-    .list {
-      list-style: none;
-      display: grid;
-      gap: 18px;
-    }
-
-    .list li {
-      padding-top: 18px;
-      border-top: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    .section-dark .list li {
-      border-top-color: rgba(255, 255, 255, 0.12);
-    }
-
-    .list li:first-child {
-      border-top: none;
-      padding-top: 0;
-    }
-
-    .list strong {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.55;
-      color: var(--near-black);
-    }
-
-    .section-dark .list strong {
-      color: var(--white);
-    }
-
-    .contact-card {
-      border-radius: 24px;
-      padding: 34px 30px;
-      background: var(--white);
-      box-shadow: var(--shadow-card);
-      text-align: center;
-      margin-top: 18px;
-    }
-
-    .contact-card p {
-      color: var(--body-light);
-      margin-bottom: 16px;
-      font-size: 17px;
-      line-height: 1.8;
-    }
-
-    .contact-card a {
-      color: var(--link-blue);
-      font-size: 22px;
-      font-weight: 400;
-      line-height: 1.5;
-      letter-spacing: -0.02em;
-      text-decoration: none;
-    }
-
-    .link-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px;
-    }
-
-    .link-row a {
-      color: var(--link-blue-dark);
-      text-decoration: none;
-      font-size: 18px;
-      line-height: 1.7;
-    }
-
-    .footer {
-      padding: 32px 24px 42px;
-      text-align: center;
-      background: var(--light-gray);
-      color: var(--muted-light);
-      font-size: 12px;
-      line-height: 1.6;
-      letter-spacing: -0.01em;
-    }
-
-    .footer a {
-      color: var(--link-blue);
-      text-decoration: none;
-    }
-
-    .footer-business {
-      max-width: 1040px;
-      margin: 0 auto 18px;
-      display: grid;
-      gap: 5px;
-    }
-
-    .footer-business-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 4px 14px;
-    }
-
-    .footer-business strong {
-      color: var(--near-black);
-      font-weight: 600;
-    }
-
-    .nav-links a:hover,
-    .brand:hover,
-    .nav-cta:hover,
-    .contact-card a:hover,
-    .link-row a:hover,
-    .footer a:hover {
-      opacity: 0.88;
-    }
-
-    .nav-links a:focus-visible,
-    .brand:focus-visible,
-    .nav-cta:focus-visible,
-    .contact-card a:focus-visible,
-    .link-row a:focus-visible,
-    .footer a:focus-visible {
-      outline: 2px solid var(--apple-blue);
-      outline-offset: 2px;
-    }
-
-    @media (max-width: 834px) {
-      h1 {
-        font-size: 40px;
-      }
-
-      h2 {
-        font-size: 34px;
-      }
-
-      .card-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .nav-links {
-        display: none;
-      }
-
-      .hero {
-        padding-top: 84px;
-      }
-
-      h1 {
-        font-size: 36px;
-      }
-
-      .section,
-      .hero {
-        padding-left: 22px;
-        padding-right: 22px;
-      }
-    }
-  </style>
+.page{padding:28px 0 0}
+.langs{display:flex;gap:6px;margin:16px 0 4px}
+.langs button{min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:15px;cursor:pointer}
+.langs button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-fg);font-weight:600}
+.upd{font-size:14px;color:var(--fg-3);margin-top:8px}
+[data-l]{display:none}
+html[data-lang="ko"] [data-l="ko"],html[data-lang="en"] [data-l="en"],html[data-lang="ja"] [data-l="ja"]{display:block}
+.doc ul{margin:0 0 12px;padding-left:20px;color:var(--fg-2)}
+.doc li{margin-bottom:6px}
+.doc li::marker{color:var(--fg-3)}
+.doc strong{color:var(--fg)}
+.doc h2{border-top:1px solid var(--line);padding-top:24px;margin-top:28px}
+.doc h2:first-of-type{border-top:0;padding-top:0}
+</style>
 </head>
 <body>
-  <nav class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="./index.html"><img class="brand-icon" src="./kingboard-icon.png" alt=""><span>킹보드</span></a>
-      <ul class="nav-links">
-        <li><a href="#scope">적용 범위</a></li>
-        <li><a href="#collect">수집 정보</a></li>
-        <li><a href="#third-party">제3자 처리</a></li>
-        <li><a href="#rights">이용자 권리</a></li>
-      </ul>
-      <a class="nav-cta" href="./index.html">홈으로</a>
-    </div>
-  </nav>
+<header class="top"><div class="wrap"><a class="brand" href="./index.html"><img src="./kingboard-icon.png" alt="" width="28" height="28">킹보드</a><nav class="nav" aria-label="주요 메뉴"><a href="./index.html">홈</a><a href="./privacy.html" aria-current="page">개인정보처리방침</a><a href="./feedback.html">건의사항</a></nav></div></header>
+<main class="wrap page">
+<div data-l="ko" lang="ko"><h1>개인정보처리방침</h1><p class="upd">시행일: 2026년 12월 2일</p></div>
+<div data-l="en" lang="en"><h1>Privacy Policy</h1><p class="upd">Effective date: December 2, 2026</p></div>
+<div data-l="ja" lang="ja"><h1>プライバシーポリシー</h1><p class="upd">施行日: 2026年12月2日</p></div>
+<div class="langs" role="group" aria-label="Language / 언어 / 言語"><button type="button" data-set="ko" lang="ko" aria-pressed="true">한국어</button><button type="button" data-set="en" lang="en" aria-pressed="false">English</button><button type="button" data-set="ja" lang="ja" aria-pressed="false">日本語</button></div>
+<article class="doc" data-l="ko" lang="ko">
+<p>킹보드(이하 &lsquo;서비스&rsquo;)는 iOS 앱, 키보드 확장 기능, 이 웹사이트에서 개인정보를 필요한 만큼만 처리합니다. 이 방침은 어떤 정보를 어디에 쓰는지 쉬운 말로 설명합니다.</p>
 
-  <header class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow">개인정보처리방침</p>
-      <h1>킹보드가 어떤 정보를<br>어떻게 다루는지 안내합니다.</h1>
-      <p class="hero-copy">키보드 앱은 사용자가 입력하는 문장을 다루는 만큼, 어떤 데이터가 서버로 전송되는지와 어떤 데이터가 기기 안에만 남는지 분명하게 설명하는 것이 중요하다고 생각합니다.</p>
-      <p class="updated">최종 업데이트: 2026년 5월 6일</p>
-    </div>
-  </header>
+<h2>1. 처리하는 정보와 목적</h2>
+<ul>
+<li><strong>AI 기능에 보내는 글.</strong> 맞춤법·문법 교정, 말투 변경, 번역, 언어 학습 기능을 쓸 때 선택한 글 또는 현재 입력칸의 글(길이 제한 이내)을 서버로 보내 처리합니다. 해당 기능을 제공하는 목적으로만 사용합니다. 이 기능은 키보드의 &lsquo;전체 접근 허용&rsquo;이 켜져 있어야 동작합니다.</li>
+<li><strong>자동 교정.</strong> 기본으로 켜져 있으며, 입력을 잠시 멈추면 현재 입력칸의 글을 보내 교정합니다. 앱의 <strong>키보드 스튜디오 &gt; AI</strong>에서 끌 수 있습니다. 이메일·주소·전화번호 등 일부 입력칸은 자동 교정에서 제외됩니다.</li>
+<li><strong>비밀번호 입력칸의 글은 보내지 않습니다.</strong> 일반 키 입력은 저장하거나 전송하지 않습니다.</li>
+<li><strong>복사한 글 제안.</strong> 이 기능이 켜져 있으면 클립보드가 바뀌었는지만 확인하고, 이용자가 제안을 눌렀을 때만 내용을 읽습니다.</li>
+<li>서버는 요청한 글을 저장하도록 만들어져 있지 않습니다. 다만 오류 기록에 일부가 남을 가능성을 완전히 배제할 수는 없습니다.</li>
+</ul>
 
-  <section class="section section-light">
-    <div class="section-inner">
-      <div class="notice">킹보드는 교정, 번역, 말투 변환 기능을 실행할 때에만 필요한 입력 텍스트를 처리 서버로 전송합니다. 비밀번호와 같은 민감 입력 필드는 운영체제가 민감 필드로 표시한 경우 전송 대상에서 제외되도록 설계했으며, 사용자가 선택한 커스텀 배경 이미지는 기기 내부에만 저장하고 서버로 업로드하지 않습니다.</div>
-    </div>
-  </section>
+<h2>2. 기기에만 저장되는 정보</h2>
+<p>메모, 클립보드 기록, 할 일과 링크, 배경 사진, 일본어 학습 기록은 이용자의 기기에 저장되며 서비스 서버로 보내지 않습니다. 앱을 삭제하면 함께 지워집니다. 단, 언어 학습 자료를 만들 때는 해당 번역 문장이 1항과 같이 처리됩니다.</p>
 
-  <section class="section section-gray" id="scope">
-    <div class="section-inner">
-      <p class="section-label">Scope</p>
-      <h2>이 방침이 적용되는 범위</h2>
-      <p class="section-copy">본 방침은 Android 및 iOS용 킹보드 앱, 앱 내 설정 화면, GitHub Pages로 제공되는 소개 페이지 및 개인정보처리방침 페이지에 적용됩니다.</p>
-      <div class="card-grid">
-        <article class="card">
-          <h3>앱 기능</h3>
-          <p>맞춤법 교정, 번역, 말투 변환, 크레딧 지급 및 차감, 광고 보상 기능에 적용됩니다.</p>
-        </article>
-        <article class="card">
-          <h3>웹 문서</h3>
-          <p>다운로드 안내, 건의사항 링크, 개인정보처리방침 페이지처럼 서비스 소개를 위한 공개 웹 페이지에도 동일한 기준을 적용합니다.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<h2>3. 계정과 식별자</h2>
+<p>앱이 만든 기기(게스트) 식별자와, Apple로 로그인한 경우 Apple이 제공하는 고유 식별값을 처리합니다. 이름이나 이메일은 요청하지 않습니다. 이용자 구분, 크레딧 제공, 구매 복원을 위해 사용합니다.</p>
 
-  <section class="section section-light" id="collect">
-    <div class="section-inner">
-      <p class="section-label">Collected Data</p>
-      <h2>수집하거나 처리하는 정보</h2>
-      <p class="section-copy">서비스 제공에 꼭 필요한 범위에서만 정보를 처리합니다. 기능을 사용하지 않은 일반 입력 자체를 별도로 저장하는 구조는 두지 않았습니다.</p>
-      <div class="card-grid">
-        <article class="card">
-          <h3>기능 요청 시 처리되는 정보</h3>
-          <ul class="list">
-            <li><strong>입력 텍스트</strong>교정, 번역, 말투 변환을 요청한 문장만 처리 서버와 AI 모델로 전송됩니다. 처리 목적 외 별도 데이터베이스에 저장하지 않습니다.</li>
-            <li><strong>말투 옵션 및 기능 종류</strong>어떤 톤으로 변환할지, 교정인지 번역인지 같은 요청 맥락이 함께 전달됩니다.</li>
-            <li><strong>광고 보상 요청 정보</strong>리워드 광고 완료 여부를 검증하고 중복 지급을 막기 위한 요청 정보가 서버로 전달됩니다.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>기기 또는 서버에 저장되는 정보</h3>
-          <ul class="list">
-            <li><strong>설정 정보</strong>진동, 키 팝업, 입력 방식, 테마, 커스텀 배경 설정은 사용자의 기기 내부에 저장됩니다.</li>
-            <li><strong>기기 식별자와 크레딧 정보</strong>무료 사용량 관리, 광고 보상 중복 방지, 크레딧 잔액 계산을 위해 Android ID 및 iOS 기기 식별자와 현재 크레딧, 마지막 초기화 일자가 Supabase에 저장됩니다.</li>
-            <li><strong>커스텀 배경 이미지</strong>사용자가 직접 선택한 배경 이미지는 기기 저장소에만 보관되며 서버에 업로드하지 않습니다.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
+<h2>4. 구매·크레딧·광고 보상·추천 기록</h2>
+<p>구독·구매 내역, 크레딧 잔액과 사용 기록, 광고 보상 지급 기록, 추천 기록을 서버에 저장합니다. 결제 수단 정보는 Apple이 처리하며 서비스는 받지 않습니다.</p>
 
-  <section class="section section-dark">
-    <div class="section-inner">
-      <p class="section-label">Not Collected</p>
-      <h2>수집하지 않거나 제한하는 정보</h2>
-      <p class="section-copy">키보드 앱 특성상 민감한 입력이 섞일 수 있으므로, 아래 정보는 처리 대상에서 제외하거나 별도로 수집하지 않는 방향으로 설계했습니다.</p>
-      <div class="card-grid">
-        <article class="card">
-          <h3>민감 입력 필드</h3>
-          <p>운영체제가 비밀번호, 결제 정보, 기타 민감 필드로 표시한 입력창의 텍스트는 AI 처리 대상으로 전송하지 않도록 제한합니다. 다만 외부 앱이 민감 필드를 올바르게 표시하지 않는 경우 운영체제 한계로 인해 완전한 통제가 어려울 수 있습니다.</p>
-        </article>
-        <article class="card">
-          <h3>연락처와 전체 기기 콘텐츠</h3>
-          <p>연락처, 통화 기록, 메시지 목록, 전체 사진 라이브러리 같은 정보는 수집하지 않습니다. 사진 접근은 커스텀 배경 선택 시 사용자가 직접 고른 이미지에 한해서만 이뤄집니다.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<h2>5. 제3자 제공 및 처리 위탁</h2>
+<p>서비스 제공을 위해 아래 업체를 이용하며, 일부는 해외 서버에서 처리될 수 있습니다. 각 업체가 보관하는 기간과 방식은 해당 업체의 정책을 따릅니다.</p>
+<ul>
+<li><strong>Google</strong> &ndash; Gemini API(맞춤법 교정과 기본 말투 변경), AdMob(광고), Firebase Analytics·Crashlytics(앱에서만 사용, 키보드 확장 기능에는 없음). 광고 제공과 통계를 위해 기기 정보가 처리될 수 있습니다. 광고 보상을 지급하기 위해 계정 식별자가 AdMob에 전달됩니다.</li>
+<li><strong>OpenAI</strong> &ndash; 나만의 말투, 번역, 언어 학습 기능의 글 처리.</li>
+<li><strong>Apple</strong> &ndash; Apple로 로그인, 결제.</li>
+<li><strong>Supabase</strong> &ndash; 서버와 데이터베이스.</li>
+<li><strong>GitHub Pages</strong> &ndash; 이 웹사이트 호스팅.</li>
+</ul>
+<p>AI 업체가 입력된 글을 일정 기간 보관할 수 있으며, 이는 각 업체의 정책에 따릅니다. 법령에 따른 요청이 있는 경우를 제외하고, 위 목적 밖으로 개인정보를 제공하지 않습니다.</p>
 
-  <section class="section section-gray">
-    <div class="section-inner">
-      <p class="section-label">Purpose</p>
-      <h2>정보를 사용하는 목적</h2>
-      <div class="card-grid">
-        <article class="card">
-          <h3>문장 처리 기능 제공</h3>
-          <p>맞춤법 및 띄어쓰기 교정, 번역, 상황별 말투 변환 같은 AI 기능을 제공하기 위해 요청 텍스트를 처리합니다.</p>
-        </article>
-        <article class="card">
-          <h3>무료 사용량과 보상 관리</h3>
-          <p>매일 무료 크레딧 제공, 광고 보상 50크레딧 지급, 중복 보상 방지, 잔여 크레딧 계산을 위해 기기 식별자와 크레딧 정보를 사용합니다.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<h2>6. 보관과 삭제</h2>
+<p>서버의 식별자와 구매·크레딧 기록은 서비스 이용 기간 동안 보관하며, 삭제를 요청하시면 지체 없이 삭제합니다. 다만 전자상거래 등 관련 법령에 따라 보관해야 하는 기록은 해당 기간 동안 보관합니다. 삭제는 <a href="mailto:ehdtjq16221622@gmail.com">ehdtjq16221622@gmail.com</a>로 요청해 주세요. 30일 이내에 처리합니다. 기기에 저장된 정보는 앱을 삭제하면 지워집니다.</p>
 
-  <section class="section section-light" id="third-party">
-    <div class="section-inner">
-      <p class="section-label">Third Parties</p>
-      <h2>제3자 서비스 이용 및 국외 이전</h2>
-      <p class="section-copy">서비스 제공을 위해 아래 제3자 서비스를 사용합니다. 각 업체의 처리 방식은 해당 업체의 정책을 따릅니다.</p>
-      <div class="card-grid">
-        <article class="card">
-          <h3>OpenAI</h3>
-          <ul class="list">
-            <li><strong>이용 목적</strong>교정, 번역, 말투 변환을 위한 AI 문장 처리</li>
-            <li><strong>전달 정보</strong>사용자가 요청한 입력 텍스트와 요청 유형</li>
-            <li><strong>국외 이전</strong>AI 처리 인프라 운영 과정에서 국외 이전이 발생할 수 있습니다.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Supabase</h3>
-          <ul class="list">
-            <li><strong>이용 목적</strong>서버 함수 실행, 요청 중계, 크레딧 정보 저장, 광고 보상 처리</li>
-            <li><strong>전달 정보</strong>기기 식별자, 크레딧 정보, 광고 보상 요청 정보, 기능 요청 데이터</li>
-            <li><strong>비고</strong>서버 비밀값과 API 인프라 관리에 사용됩니다.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Google AdMob</h3>
-          <ul class="list">
-            <li><strong>이용 목적</strong>리워드 광고 제공 및 측정</li>
-            <li><strong>전달 정보</strong>광고 식별 관련 정보, 기기 정보, 광고 시청 이벤트 정보가 Google 정책에 따라 처리될 수 있습니다.</li>
-            <li><strong>국외 이전</strong>광고 서비스 운영 과정에서 국외 이전이 발생할 수 있습니다.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>결제 제공자</h3>
-          <ul class="list">
-            <li><strong>이용 목적</strong>구독 또는 인앱 결제 처리</li>
-            <li><strong>전달 정보</strong>결제 정보는 Google Play(Android) 또는 App Store(iOS)가 직접 처리하며, 앱은 카드번호 같은 민감 결제 정보를 직접 수집하거나 저장하지 않습니다.</li>
-            <li><strong>비고</strong>결제 관련 정책은 Android의 경우 Google Play 정책을, iOS의 경우 Apple App Store 정책을 따릅니다.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
+<h2>7. 이용자의 권리</h2>
+<p>이용자는 자신의 개인정보에 대해 열람, 정정, 삭제, 처리 정지를 요청할 수 있고 동의를 철회할 수 있습니다. 자동 교정은 앱 설정에서, 키보드 전체 접근은 iOS 설정에서 언제든 끌 수 있습니다. 요청은 아래 연락처로 보내 주세요.</p>
 
-  <section class="section section-dark">
-    <div class="section-inner">
-      <p class="section-label">Retention & Security</p>
-      <h2>보관 기간과 보호 조치</h2>
-      <div class="card-grid">
-        <article class="card">
-          <h3>보관 기간</h3>
-          <ul class="list">
-            <li><strong>입력 텍스트</strong>기능 요청 처리 목적에 한해 일시적으로 전송되며, 서비스 운영을 위한 별도 저장소에 보관하지 않습니다.</li>
-            <li><strong>기기 내 설정</strong>앱 삭제 또는 데이터 초기화 전까지 사용자의 기기에 남습니다.</li>
-            <li><strong>크레딧 정보</strong>무료 사용량 제공, 부정 사용 방지, 광고 보상 중복 방지에 필요한 범위에서 보관되며, 삭제 요청 시 검토 후 처리할 수 있습니다.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>보호 조치</h3>
-          <ul class="list">
-            <li><strong>암호화 전송</strong>앱과 서버 간 통신에는 HTTPS/TLS를 사용합니다.</li>
-            <li><strong>최소 수집 원칙</strong>서비스 제공과 운영에 필요한 최소 정보만 처리합니다.</li>
-            <li><strong>로컬 저장 우선</strong>테마, 입력 옵션, 배경 경로 등 민감도가 낮은 설정은 기기 내부 저장을 우선합니다.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
+<h2>8. 아동</h2>
+<p>서비스는 만 14세 미만 아동을 대상으로 하지 않으며 아동의 개인정보를 의도적으로 수집하지 않습니다. 수집된 사실을 알게 되면 지체 없이 삭제합니다.</p>
 
-  <section class="section section-gray" id="rights">
-    <div class="section-inner">
-      <p class="section-label">Rights</p>
-      <h2>이용자 권리와 문의처</h2>
-      <p class="section-copy">이용자는 앱 삭제 또는 데이터 초기화를 통해 기기 내 설정 정보를 제거할 수 있으며, 서버에 저장된 크레딧 관련 정보 삭제나 개인정보 문의는 아래 연락처로 요청할 수 있습니다.</p>
-      <div class="card-grid">
-        <article class="card">
-          <h3>이용자 권리</h3>
-          <ul class="list">
-            <li><strong>삭제 요청</strong>서버에 저장된 기기 식별자 및 크레딧 정보 삭제를 요청할 수 있습니다.</li>
-            <li><strong>아동 보호</strong>본 서비스는 만 14세 미만 아동을 대상으로 하지 않으며, 관련 정보를 의도적으로 수집하지 않습니다.</li>
-            <li><strong>정책 변경</strong>본 방침이 중요한 방식으로 변경되면 웹 페이지 또는 앱 내 공지를 통해 안내할 수 있습니다.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>문의처</h3>
-          <p>개인정보처리방침, 데이터 삭제, 서비스 운영과 관련한 문의는 아래 메일로 보내실 수 있습니다.</p>
-          <div class="contact-card">
-            <p>개인정보 문의 및 삭제 요청</p>
-            <a href="mailto:ehdtjq16221622@gmail.com">ehdtjq16221622@gmail.com</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+<h2>9. 방침의 변경</h2>
+<p>내용이 바뀌면 이 페이지에 새 방침과 시행일을 게시합니다. 중요한 변경은 앱 또는 이 페이지에서 알립니다.</p>
 
-  <section class="section section-dark">
-    <div class="section-inner">
-      <p class="section-label">Links</p>
-      <h2>관련 페이지</h2>
-      <div class="link-row">
-        <a href="./index.html">소개 페이지</a>
-        <a href="./feedback.html">건의사항 보내기</a>
-        <a href="https://play.google.com/store/apps/details?id=com.spellcheck.keyboard">Google Play 다운로드</a>
-      </div>
-    </div>
-  </section>
+<h2>10. 문의</h2>
+<p>개인정보 보호책임자: 박동섭 (대표)<br>이메일: <a href="mailto:ehdtjq16221622@gmail.com">ehdtjq16221622@gmail.com</a></p>
+</article>
+<article class="doc" data-l="en" lang="en">
+<p>Kingboard (the &ldquo;Service&rdquo;) processes only the personal information it needs across the iOS app, the keyboard extension and this website. This policy explains in plain language what we use and why.</p>
 
-  <footer class="footer">
-    <div class="footer-business" aria-label="사업자 정보">
-      <p class="footer-business-row"><strong>리스폰</strong><span>대표 박동섭</span></p>
-      <p class="footer-business-row">
-        <span>사업자등록번호 219-30-72139</span>
-        <span>통신판매업 신고번호 2026-경북영덕-0014</span>
-        <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=2193072139" target="_blank" rel="noopener noreferrer">사업자정보 확인</a>
-      </p>
-      <p class="footer-business-row">
-        <span>경상북도 영덕군 영덕읍 도매샛길 38, 401호</span>
-        <a href="tel:+821089311622">010-8931-1622</a>
-        <a href="mailto:ehdtjq16221622@gmail.com">ehdtjq16221622@gmail.com</a>
-      </p>
-      <p class="footer-business-row"><span>호스팅서비스 제공자 GitHub, Inc. (GitHub Pages)</span></p>
-    </div>
-    <p>© 2026 킹보드 · <a href="./index.html">홈</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="./feedback.html">건의사항</a></p>
-  </footer>
+<h2>1. What we process and why</h2>
+<ul>
+<li><strong>Text sent to AI features.</strong> When you use spelling/grammar correction, tone change, translation or language study, the text you selected or the text in the current field (within a length limit) is sent to our server to be processed. We use it only to provide that feature. These features require &ldquo;Allow Full Access&rdquo; to be turned on for the keyboard.</li>
+<li><strong>Auto-correction.</strong> It is on by default: when you pause typing, the text in the current field is sent for correction. You can turn it off in the app under <strong>Keyboard Studio &gt; AI</strong>. Some fields, such as email, address and phone fields, are skipped by auto-correction.</li>
+<li><strong>Text in password fields is never sent.</strong> Ordinary keystrokes are not stored or sent.</li>
+<li><strong>Copied-text suggestion.</strong> When enabled, the keyboard only checks whether the clipboard changed, and reads its content only when you tap the suggestion.</li>
+<li>Our server is not built to store the text you submit. However, we cannot completely rule out that parts of it appear in error logs.</li>
+</ul>
+
+<h2>2. What stays on your device</h2>
+<p>Memos, clipboard history, to-dos and links, background photos and Japanese learning records are stored on your device and are not sent to our server. They are removed when you delete the app. Note that when you generate language-study material, the relevant translated sentences are handled as described in section 1.</p>
+
+<h2>3. Account and identifiers</h2>
+<p>We process a device (guest) identifier created by the app and, if you sign in with Apple, the unique identifier Apple provides. We do not ask for your name or email. They are used to tell users apart, provide credits and restore purchases.</p>
+
+<h2>4. Purchase, credit, ad reward and referral records</h2>
+<p>We store on our server your subscription/purchase records, credit balance and usage, ad reward records and referral records. Payment details are handled by Apple; we do not receive them.</p>
+
+<h2>5. Third parties</h2>
+<p>We use the companies below to run the Service, and some may process data on servers outside your country. How long each company keeps data follows its own policies.</p>
+<ul>
+<li><strong>Google</strong> &ndash; Gemini API (spelling correction and preset tones), AdMob (ads), Firebase Analytics and Crashlytics (in the app only, not in the keyboard extension). Device information may be processed to serve ads and produce statistics. To grant ad rewards, your account identifier is sent to AdMob.</li>
+<li><strong>OpenAI</strong> &ndash; text processing for custom tone, translation and language study.</li>
+<li><strong>Apple</strong> &ndash; Sign in with Apple and payments.</li>
+<li><strong>Supabase</strong> &ndash; server and database.</li>
+<li><strong>GitHub Pages</strong> &ndash; hosting of this website.</li>
+</ul>
+<p>AI providers may retain submitted text for a period of time under their own policies. Except where required by law, we do not provide personal information for purposes beyond those above.</p>
+
+<h2>6. Retention and deletion</h2>
+<p>We keep server identifiers and purchase/credit records while you use the Service, and delete them without delay when you ask. Records we must keep under laws such as e-commerce regulations are kept for the legally required period. To request deletion, email <a href="mailto:ehdtjq16221622@gmail.com">ehdtjq16221622@gmail.com</a>. We will process your request within 30 days. Information stored on your device is removed when you delete the app.</p>
+
+<h2>7. Your rights</h2>
+<p>You may request access, correction, deletion or restriction of processing of your personal information, and you may withdraw consent. You can turn off auto-correction in the app settings and Full Access in iOS Settings at any time. Send requests to the contact below.</p>
+
+<h2>8. Children</h2>
+<p>The Service is not directed to children under 14 and we do not knowingly collect their personal information. If we learn that we have, we will delete it without delay.</p>
+
+<h2>9. Changes</h2>
+<p>If this policy changes, we will post the new version and its effective date on this page. We will announce important changes in the app or on this page.</p>
+
+<h2>10. Contact</h2>
+<p>Privacy officer: Park Dongseop (Representative)<br>Email: <a href="mailto:ehdtjq16221622@gmail.com">ehdtjq16221622@gmail.com</a></p>
+</article>
+<article class="doc" data-l="ja" lang="ja">
+<p>キングボード(以下「本サービス」)は、iOSアプリ、キーボード拡張機能、およびこのウェブサイトで、必要な範囲でのみ個人情報を取り扱います。どの情報を何のために使うかを、わかりやすく説明します。</p>
+
+<h2>1. 取り扱う情報と目的</h2>
+<ul>
+<li><strong>AI機能に送信するテキスト。</strong>スペル・文法の修正、トーン変更、翻訳、言語学習を使うとき、選択したテキストまたは現在の入力欄のテキスト(長さの上限内)をサーバーへ送信して処理します。その機能を提供する目的にのみ使用します。これらの機能を使うには、キーボードの「フルアクセスを許可」をオンにする必要があります。</li>
+<li><strong>自動修正。</strong>初期設定でオンです。入力を少し止めると、現在の入力欄のテキストを送信して修正します。アプリの<strong>キーボードスタジオ &gt; AI</strong>でオフにできます。メール、住所、電話番号などの一部の入力欄は自動修正の対象外です。</li>
+<li><strong>パスワード入力欄のテキストは送信しません。</strong>通常のキー入力は保存も送信もしません。</li>
+<li><strong>コピーしたテキストの提案。</strong>オンの場合、クリップボードが変わったかどうかだけを確認し、提案をタップしたときにのみ内容を読み取ります。</li>
+<li>サーバーは、送信されたテキストを保存しない設計です。ただし、エラーログに一部が残る可能性を完全には否定できません。</li>
+</ul>
+
+<h2>2. 端末内にのみ保存される情報</h2>
+<p>メモ、クリップボード履歴、ToDoとリンク、背景写真、日本語学習の記録は端末内に保存され、本サービスのサーバーには送信されません。アプリを削除すると一緒に消えます。ただし、言語学習の教材を作成する際は、該当する翻訳文が第1項のとおり処理されます。</p>
+
+<h2>3. アカウントと識別子</h2>
+<p>アプリが作成する端末(ゲスト)識別子と、Appleでサインインした場合はAppleが提供する固有の識別値を取り扱います。お名前やメールアドレスは求めません。ユーザーの区別、クレジットの提供、購入の復元のために使用します。</p>
+
+<h2>4. 購入・クレジット・広告報酬・紹介の記録</h2>
+<p>サブスクリプションや購入の履歴、クレジット残高と利用履歴、広告報酬の付与記録、紹介の記録をサーバーに保存します。お支払い情報はAppleが処理し、本サービスは受け取りません。</p>
+
+<h2>5. 第三者への提供・処理の委託</h2>
+<p>サービスの提供のために以下の事業者を利用しており、一部は海外のサーバーで処理される場合があります。各事業者による保管期間や方法は、各社のポリシーに従います。</p>
+<ul>
+<li><strong>Google</strong> &ndash; Gemini API(スペル修正と標準トーン変更)、AdMob(広告)、Firebase Analytics・Crashlytics(アプリ内のみ。キーボード拡張機能では使用しません)。広告の配信や統計のために端末情報が処理される場合があります。広告報酬を付与するため、アカウント識別子がAdMobに送信されます。</li>
+<li><strong>OpenAI</strong> &ndash; カスタムトーン、翻訳、言語学習でのテキスト処理。</li>
+<li><strong>Apple</strong> &ndash; Appleでサインイン、決済。</li>
+<li><strong>Supabase</strong> &ndash; サーバーとデータベース。</li>
+<li><strong>GitHub Pages</strong> &ndash; このウェブサイトのホスティング。</li>
+</ul>
+<p>AI事業者は、入力されたテキストを各社のポリシーに従って一定期間保管する場合があります。法令に基づく場合を除き、上記の目的以外で個人情報を提供しません。</p>
+
+<h2>6. 保管と削除</h2>
+<p>サーバー上の識別子と購入・クレジットの記録は、サービスの利用期間中保管し、ご請求があれば遅滞なく削除します。ただし、電子商取引関連の法令により保管が必要な記録は、定められた期間保管します。削除のご請求は<a href="mailto:ehdtjq16221622@gmail.com">ehdtjq16221622@gmail.com</a>へメールでお願いします。30日以内に対応します。端末内の情報は、アプリを削除すると消えます。</p>
+
+<h2>7. ユーザーの権利</h2>
+<p>ご自身の個人情報について、開示、訂正、削除、処理の停止を請求でき、同意を撤回できます。自動修正はアプリの設定で、キーボードのフルアクセスはiOSの設定で、いつでもオフにできます。ご請求は下記の連絡先へお送りください。</p>
+
+<h2>8. 子ども</h2>
+<p>本サービスは14歳未満の子どもを対象としておらず、子どもの個人情報を意図的に収集しません。収集していることが判明した場合は、遅滞なく削除します。</p>
+
+<h2>9. 本方針の変更</h2>
+<p>内容を変更する場合は、新しい方針と施行日をこのページに掲載します。重要な変更はアプリまたはこのページでお知らせします。</p>
+
+<h2>10. お問い合わせ</h2>
+<p>個人情報保護責任者: パク・ドンソプ(代表)<br>メール: <a href="mailto:ehdtjq16221622@gmail.com">ehdtjq16221622@gmail.com</a></p>
+</article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-links"><a href="./index.html">홈 / Home / ホーム</a><a href="./feedback.html">건의사항 / Feedback / ご意見</a></div>
+</div></footer>
+<script>
+(function () {
+  var root = document.documentElement, ok = { ko: 1, en: 1, ja: 1 };
+  function set(l) {
+    if (!ok[l]) l = "ko";
+    root.setAttribute("data-lang", l);
+    root.lang = l;
+    var b = document.querySelectorAll("[data-set]");
+    for (var i = 0; i < b.length; i++) b[i].setAttribute("aria-pressed", b[i].getAttribute("data-set") === l ? "true" : "false");
+  }
+  var q = (location.search.match(/[?&]lang=(\w+)/) || [])[1];
+  var n = ((navigator.language || "ko").slice(0, 2)).toLowerCase();
+  set(q || n);
+  var b = document.querySelectorAll("[data-set]");
+  for (var i = 0; i < b.length; i++) b[i].addEventListener("click", function () { set(this.getAttribute("data-set")); });
+})();
+</script>
 </body>
 </html>
