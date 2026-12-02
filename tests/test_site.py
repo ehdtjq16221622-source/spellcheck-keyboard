@@ -74,6 +74,19 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(locations), 7)
         self.assertEqual(len(set(locations)), 7)
 
+    def test_custom_domain_matches_page_and_search_metadata(self):
+        self.assertEqual((ROOT / "CNAME").read_text(encoding="utf-8").strip(), "kingboard.site")
+        for file in ROOT.rglob("*.html"):
+            page = Page(file.read_text(encoding="utf-8"))
+            canonical = [attrs["href"] for tag, attrs in page.elements if tag == "link" and attrs.get("rel") == "canonical"]
+            self.assertEqual(len(canonical), 1)
+            self.assertEqual(urlsplit(canonical[0]).hostname, "kingboard.site")
+            for meta in page.metadata:
+                if meta.get("property", meta.get("name")) in ("og:url", "og:image", "twitter:image"):
+                    self.assertEqual(urlsplit(meta["content"]).hostname, "kingboard.site")
+        tree = ET.parse(ROOT / "sitemap.xml")
+        self.assertTrue(all(urlsplit(node.text).hostname == "kingboard.site" for node in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")))
+
     def test_small_screen_controls_do_not_force_grid_width(self):
         css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
         self.assertIn(".ex-list{display:grid;grid-template-columns:minmax(0,1fr)", css)
