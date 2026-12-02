@@ -21,6 +21,10 @@
     document.querySelectorAll("[data-site-link]").forEach(function (node) {
       node.setAttribute("href", links[node.getAttribute("data-site-link")]);
     });
+    document.querySelectorAll(".t1").forEach(function (node) {
+      var visible = node.closest("[data-l]").getAttribute("data-l") === language;
+      if (visible) { node.setAttribute("role", "heading"); node.setAttribute("aria-level", "1"); }
+    });
     buttons.forEach(function (button) {
       button.setAttribute("aria-pressed", button.getAttribute("data-set") === language ? "true" : "false");
     });
