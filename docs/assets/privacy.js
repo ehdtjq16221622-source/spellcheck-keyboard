@@ -1,16 +1,16 @@
 (function () {
   "use strict";
   var copy = {
-    ko: { brand: "킹보드", home: "홈", privacy: "개인정보처리방침", privacyShort: "개인정보", feedback: "건의사항", feedbackShort: "건의", menu: "주요 메뉴" },
-    en: { brand: "Kingboard", home: "Home", privacy: "Privacy Policy", privacyShort: "Privacy", feedback: "Feedback", feedbackShort: "Feedback", menu: "Main menu" },
-    ja: { brand: "Kingboard", home: "ホーム", privacy: "プライバシーポリシー", privacyShort: "プライバシー", feedback: "ご意見", feedbackShort: "ご意見", menu: "メインメニュー" }
+    ko: { brand: "킹보드", home: "홈", privacy: "개인정보처리방침", privacyShort: "개인정보", feedback: "건의사항", feedbackShort: "건의", terms: "이용약관", menu: "주요 메뉴" },
+    en: { brand: "Kingboard", home: "Home", privacy: "Privacy Policy", privacyShort: "Privacy", feedback: "Feedback", feedbackShort: "Feedback", terms: "Terms", menu: "Main menu" },
+    ja: { brand: "Kingboard", home: "ホーム", privacy: "プライバシーポリシー", privacyShort: "プライバシー", feedback: "ご意見", feedbackShort: "ご意見", terms: "利用規約", menu: "メインメニュー" }
   };
   var buttons = document.querySelectorAll("[data-set]");
   function set(language, remember) {
     if (!Object.prototype.hasOwnProperty.call(copy, language)) language = "ko";
     var text = copy[language];
     var prefix = language === "ko" ? "./" : "./" + language + "/";
-    var links = { brand: prefix, home: prefix, feedback: prefix + "feedback.html", privacy: "./privacy.html?lang=" + language };
+    var links = { brand: prefix, home: prefix, feedback: prefix + "feedback.html", privacy: "./privacy.html?lang=" + language, terms: "./terms.html?lang=" + language };
     document.documentElement.setAttribute("data-lang", language);
     document.documentElement.lang = language;
     document.title = text.privacy + " - " + text.brand;
