@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://kingboard.site/story.html">
+<title>Kingboard</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--t:#18181b;--s:#71717a;--b:#000;--bt:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1c1e;--t:#fff;--s:#a1a1aa;--b:#fff;--bt:#000}}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--t);font-family:Pretendard,-apple-system,sans-serif;text-align:center}
+main{box-sizing:border-box;width:100%;max-width:390px;padding:24px}h1{font-size:22px;line-height:30px;margin:0 0 28px;text-wrap:balance}
+a{display:flex;align-items:center;justify-content:center;min-height:54px;box-sizing:border-box;padding:12px 20px;border-radius:27px;background:var(--b);color:var(--bt);font-size:17px;font-weight:600;text-decoration:none}
+p{margin:18px 0 0;font-size:13px;line-height:20px;color:var(--s)}[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1 id="h">Claim your credits</h1>
+<a id="a" href="#" hidden>Claim in Kingboard</a>
+<p id="n">If the app doesn’t open, use the menu to open this page in Safari.</p>
+</main>
+<script>
+// [title, button, note, broken link]
+var T = {
+ko:['크레딧을 신청해 주세요','킹보드에서 신청하기','앱이 열리지 않으면 메뉴에서 Safari로 열어 주세요.','인스타그램 DM에 있는 링크를 다시 눌러 주세요'],
+en:['Claim your credits','Claim in Kingboard','If the app doesn’t open, use the menu to open this page in Safari.','Tap the link in your Instagram DM again'],
+ja:['クレジットを受け取りましょう','Kingboardで申請する','アプリが開かない場合は、メニューからSafariで開いてください。','InstagramのDMにあるリンクをもう一度タップしてください'],
+'zh-Hans':['申请领取积分','在 Kingboard 中申请','如果应用没有打开，请从菜单中选择用 Safari 打开此页面。','请重新点按 Instagram 私信中的链接'],
+'zh-Hant':['申請領取點數','在 Kingboard 中申請','如果 App 沒有開啟，請從選單中選擇以 Safari 開啟此頁面。','請重新點按 Instagram 訊息中的連結'],
+es:['Solicita tus créditos','Solicitar en Kingboard','Si la app no se abre, usa el menú para abrir esta página en Safari.','Vuelve a tocar el enlace de tu mensaje de Instagram'],
+pt:['Solicite seus créditos','Solicitar no Kingboard','Se o app não abrir, use o menu para abrir esta página no Safari.','Toque novamente no link da sua DM do Instagram'],
+fr:['Demandez vos crédits','Demander dans Kingboard','Si l’app ne s’ouvre pas, ouvrez cette page dans Safari depuis le menu.','Touchez à nouveau le lien reçu en message privé sur Instagram'],
+de:['Fordere deine Credits an','In Kingboard anfordern','Falls sich die App nicht öffnet, öffne diese Seite über das Menü in Safari.','Tippe noch einmal auf den Link in deiner Instagram-Nachricht'],
+it:['Richiedi i tuoi crediti','Richiedi in Kingboard','Se l’app non si apre, usa il menu per aprire questa pagina in Safari.','Tocca di nuovo il link nel tuo messaggio Instagram'],
+nl:['Vraag je credits aan','Aanvragen in Kingboard','Opent de app niet? Open deze pagina dan via het menu in Safari.','Tik nog een keer op de link in je Instagram-bericht'],
+ca:['Sol·licita els teus crèdits','Sol·licita’ls a Kingboard','Si l’app no s’obre, fes servir el menú per obrir aquesta pàgina al Safari.','Torna a tocar l’enllaç del missatge d’Instagram'],
+da:['Få dine kreditter','Anmod i Kingboard','Hvis appen ikke åbner, kan du åbne siden i Safari via menuen.','Tryk på linket i din Instagram-besked igen'],
+nb:['Få kredittene dine','Be om dem i Kingboard','Hvis appen ikke åpnes, kan du åpne siden i Safari fra menyen.','Trykk på lenken i Instagram-meldingen din på nytt'],
+sv:['Hämta dina krediter','Begär i Kingboard','Om appen inte öppnas kan du öppna sidan i Safari via menyn.','Tryck på länken i ditt Instagram-meddelande igen'],
+fi:['Hae krediittisi','Hae Kingboardissa','Jos appi ei avaudu, avaa tämä sivu Safarissa valikon kautta.','Napauta Instagram-viestissäsi olevaa linkkiä uudelleen'],
+pl:['Odbierz swoje kredyty','Zgłoś w Kingboard','Jeśli aplikacja się nie otworzy, otwórz tę stronę w Safari z poziomu menu.','Dotknij ponownie linku w wiadomości na Instagramie'],
+cs:['Požádejte o své kredity','Požádat v Kingboardu','Pokud se aplikace neotevře, otevřete tuto stránku přes nabídku v Safari.','Klepněte znovu na odkaz ve zprávě na Instagramu'],
+sk:['Požiadajte o svoje kredity','Požiadať v Kingboarde','Ak sa aplikácia neotvorí, otvorte túto stránku cez ponuku v Safari.','Znova klepnite na odkaz v správe na Instagrame'],
+sl:['Zahtevajte svoje kredite','Zahtevaj v Kingboardu','Če se aplikacija ne odpre, to stran prek menija odprite v Safariju.','Znova tapnite povezavo v sporočilu na Instagramu'],
+hr:['Zatražite svoje kredite','Zatraži u Kingboardu','Ako se aplikacija ne otvori, putem izbornika otvorite ovu stranicu u Safariju.','Ponovno dodirnite poveznicu u poruci na Instagramu'],
+hu:['Kérd a kreditjeidet','Kérés a Kingboardban','Ha az app nem nyílik meg, a menüből nyisd meg ezt az oldalt a Safariban.','Koppints újra az Instagram-üzenetben kapott linkre'],
+ro:['Solicită-ți creditele','Solicită în Kingboard','Dacă aplicația nu se deschide, deschide această pagină în Safari din meniu.','Atinge din nou linkul din mesajul de pe Instagram'],
+bg:['Заявете кредитите си','Заявяване в Kingboard','Ако приложението не се отвори, отворете тази страница в Safari от менюто.','Докоснете отново връзката в съобщението в Instagram'],
+ru:['Получите свои кредиты','Подать заявку в Kingboard','Если приложение не открылось, откройте эту страницу в Safari через меню.','Ещё раз нажмите ссылку в сообщении Instagram'],
+uk:['Отримайте свої кредити','Подати заявку в Kingboard','Якщо застосунок не відкрився, відкрийте цю сторінку в Safari через меню.','Ще раз торкніться посилання в повідомленні Instagram'],
+kk:['Кредиттеріңізді алыңыз','Kingboard ішінде өтінім беру','Қолданба ашылмаса, мәзір арқылы бұл бетті Safari-де ашыңыз.','Instagram хабарындағы сілтемені қайта түртіңіз'],
+lt:['Gaukite savo kreditus','Pateikti prašymą „Kingboard“','Jei programa neatsidaro, per meniu atidarykite šį puslapį „Safari“.','Dar kartą bakstelėkite nuorodą „Instagram“ žinutėje'],
+el:['Ζητήστε τις πιστώσεις σας','Αίτηση στο Kingboard','Αν δεν ανοίξει η εφαρμογή, ανοίξτε αυτή τη σελίδα στο Safari από το μενού.','Αγγίξτε ξανά τον σύνδεσμο στο μήνυμά σας στο Instagram'],
+tr:['Kredilerinizi isteyin','Kingboard’da iste','Uygulama açılmazsa bu sayfayı menüden Safari’de açın.','Instagram mesajınızdaki bağlantıya yeniden dokunun'],
+id:['Klaim kredit Anda','Klaim di Kingboard','Jika aplikasi tidak terbuka, buka halaman ini di Safari lewat menu.','Ketuk lagi tautan di DM Instagram Anda'],
+ms:['Tuntut kredit anda','Tuntut dalam Kingboard','Jika aplikasi tidak dibuka, gunakan menu untuk membuka halaman ini dalam Safari.','Ketik semula pautan dalam DM Instagram anda'],
+vi:['Nhận credit của bạn','Nhận trong Kingboard','Nếu ứng dụng không mở, hãy dùng menu để mở trang này bằng Safari.','Hãy chạm lại vào liên kết trong tin nhắn Instagram'],
+th:['ขอรับเครดิตของคุณ','ขอรับใน Kingboard','หากแอปไม่เปิด ให้เปิดหน้านี้ใน Safari จากเมนู','แตะลิงก์ใน DM ของ Instagram อีกครั้ง'],
+ar:['اطلب رصيدك','اطلبه في Kingboard','إذا لم يُفتح التطبيق، فافتح هذه الصفحة في Safari من القائمة.','اضغط مجددًا على الرابط في رسالتك على Instagram'],
+he:['בקשו את הקרדיטים שלכם','בקשה ב-Kingboard','אם האפליקציה לא נפתחת, פתחו את הדף ב-Safari דרך התפריט.','הקישו שוב על הקישור בהודעה באינסטגרם']
+};
+function pick(list) {
+  for (var i = 0; i < list.length; i++) {
+    var tag = String(list[i]).toLowerCase(), base = tag.split('-')[0];
+    if (base === 'zh') return /hant|tw|hk|mo/.test(tag) ? 'zh-Hant' : 'zh-Hans';
+    base = {no:'nb', nn:'nb', iw:'he', 'in':'id'}[base] || base;
+    if (Object.prototype.hasOwnProperty.call(T, base)) return base;
+  }
+  return 'en';
+}
+var lang = pick(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+var t = T[lang], get = function (id) { return document.getElementById(id); };
+document.documentElement.lang = lang;
+if (lang === 'ar' || lang === 'he') document.documentElement.dir = 'rtl';
+// The code stays after "#", so it is never sent to this site's server.
+var code = location.hash.slice(1);
+if (/^[a-z2-7]{24}$/.test(code)) {
+  get('h').textContent = t[0]; get('a').textContent = t[1]; get('n').textContent = t[2];
+  get('a').href = 'kingboard://story-reward?t=' + code; get('a').hidden = false;
+} else { get('h').textContent = t[3]; get('n').hidden = true; }
+</script>
+</body>
+</html>
